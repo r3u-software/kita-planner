@@ -62,3 +62,8 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 /* search box 20% narrower, same height */
 .top #q{max-width:336px}
 @media (max-width:760px){.top #q{max-width:80%}}
+/* three bar graphs side by side, filling the whole row */
+.trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.trio .panel{display:flex;flex-direction:column;min-width:0}
+.trio #c-cat,.trio #c-top,.trio #c-roi{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.trio .hb{grid-template-columns:minmax(0,52%) 1fr auto;gap:6px;font-size:12px}

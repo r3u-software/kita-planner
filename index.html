@@ -164,7 +164,7 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
-<link rel="stylesheet" href="ui.css?v=20">
+<link rel="stylesheet" href="ui.css?v=21">
 </head>
 <body>
 <div class="app">
@@ -210,9 +210,11 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <div class="panel"><h3>How much capital you need</h3><p>Number of niches in each starting range.</p><div id="c-range"></div></div>
 <div class="panel wide"><h3>Diagram: from idea to income</h3><p>Follow the arrows. Go back a step when the answer is no.</p><div class="dia">
 <div><b>Pick 1 or 2 ideas</b>Match your skill, space and money</div><i></i><div><b>Ask 10 buyers</b>Or read 10 job posts</div><i></i><div class="q"><b>Will they pay?</b>No: pick another idea<br>Yes: continue</div><i></i><div><b>Start small</b>Record every peso</div><i></i><div class="q"><b>Profit after 30 days?</b>No: change price or product<br>Yes: continue</div><i></i><div><b>Register and grow</b>Permits, then reinvest</div></div></div>
-<div class="panel wide"><h3>Average profit by category</h3><p>Which type of business earns more.</p><div id="c-cat"></div></div>
-<div class="panel wide"><h3>Top 10 earners</h3><p>Click a bar to open its plan.</p><div id="c-top"></div></div>
-<div class="panel wide"><h3>Best return on capital</h3><p>Profit in 30 days for every ₱1 of starting capital. Skills, time and demand still matter.</p><div id="c-roi"></div></div>
+<div class="trio">
+<div class="panel"><h3>Average profit by category</h3><p>Which type of business earns more.</p><div id="c-cat"></div></div>
+<div class="panel"><h3>Top 10 earners</h3><p>Click a bar to open its plan.</p><div id="c-top"></div></div>
+<div class="panel"><h3>Best return on capital</h3><p>Profit in 30 days for every ₱1 of starting capital. Skills, time and demand still matter.</p><div id="c-roi"></div></div>
+</div>
 <div class="panel wide"><h3>Capital needed for each niche</h3><p>Tap a slice or a range to list its niches and their capital.</p><div class="capsplit"><div id="p-cap"></div><div><h3 id="bandt"></h3><div id="c-cap"></div></div></div></div>
 
 <div class="panel wide"><h3>Capital compared with profit</h3><p>Each dot is a niche. Higher and further left means more profit for less money. Hover or tap a dot.</p><div id="c-dot"></div></div>
@@ -256,7 +258,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js?v=20"></script><script src="new.js?v=20"></script><script src="more.js?v=20"></script><script src="ideas.js?v=20"></script><script src="pc.js?v=20"></script><script src="plan.js?v=20"></script><script src="art.js?v=20"></script><script src="extra.js?v=20"></script>
+<script src="old.js?v=21"></script><script src="new.js?v=21"></script><script src="more.js?v=21"></script><script src="ideas.js?v=21"></script><script src="pc.js?v=21"></script><script src="plan.js?v=21"></script><script src="art.js?v=21"></script><script src="extra.js?v=21"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
