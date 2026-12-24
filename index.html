@@ -164,7 +164,7 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
-<link rel="stylesheet" href="ui.css?v=17">
+<link rel="stylesheet" href="ui.css?v=18">
 </head>
 <body>
 <div class="app">
@@ -256,7 +256,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js?v=17"></script><script src="new.js?v=17"></script><script src="more.js?v=17"></script><script src="ideas.js?v=17"></script><script src="pc.js?v=17"></script><script src="plan.js?v=17"></script><script src="art.js?v=17"></script><script src="extra.js?v=17"></script>
+<script src="old.js?v=18"></script><script src="new.js?v=18"></script><script src="more.js?v=18"></script><script src="ideas.js?v=18"></script><script src="pc.js?v=18"></script><script src="plan.js?v=18"></script><script src="art.js?v=18"></script><script src="extra.js?v=18"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
@@ -266,7 +266,7 @@ const CATS=[...new Set(N.map(o=>o.c))].sort((a,b)=>(b=="Virtual assistant")-(a==
 const P=[["1 day","per day"],["1 week","per week"],["15 days","per 15 days"],["30 days","per 30 days"],["Quarter","per quarter"],["6 months","per 6 months"],["1 year","per year"]];
 const VIEWS=[["analytics","Analytics"],["ideas","Ideas"],["pay","Pay guide"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
 const KEYS=["q","sub","cap","pace","start","days","sort","have","money","want"];
-let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",start:"new",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
+let S={p:6,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",start:"new",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
 try{done=JSON.parse(localStorage.getItem("kita-steps"))||{};plan=JSON.parse(localStorage.getItem("kita-plan"))||[]}catch(e){}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const $=i=>document.getElementById(i),peso=v=>"₱"+Math.round(v).toLocaleString("en-PH");
@@ -338,7 +338,8 @@ function analytics(L){
  [1000,10000,100000].forEach(k=>g+=`<text x="${X(k)}" y="${H-22}" text-anchor="middle">${short(k)}</text>`);
  $("c-dot").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of starting capital against profit">${g}<text x="${(W+l)/2}" y="${H-4}" text-anchor="middle">Starting capital (each step is 10×)</text>${L.map(o=>`<circle class="dot" cx="${X(o.k)}" cy="${Y(E(o))}" r="6" data-n="${idx(o)}" data-tip="${esc(row(o,0,0).tip)}"/>`).join("")}</svg>`;
  line();
- $("atable").innerHTML=`<table><tr><th>Niche</th><th>Category</th><th>Capital</th><th>Profit ${per}</th><th>Payback (working days)</th></tr>${best.map(o=>`<tr><td>${o.n}</td><td>${o.c}</td><td>${peso(o.k)}</td><td>${peso(E(o))}</td><td>${payback(o)}</td></tr>`).join("")}</table>`;
+ const groups=[...new Set(L.map(o=>o.c))].map(c=>{const g=best.filter(o=>o.c==c);return{c,n:g.length,k:g.map(o=>o.k).sort((x,y)=>x-y)[g.length>>1],v:g.reduce((t,o)=>t+E(o),0)/g.length,top:g[0]}}).sort((a,b)=>b.v-a.v);
+ $("atable").innerHTML=`<h4>By category (${groups.length})</h4><table><tr><th>Category</th><th>Ideas</th><th>Middle capital</th><th>Average profit ${per}</th><th>Top earner</th></tr>${groups.map(g=>`<tr><td>${g.c}</td><td>${g.n}</td><td>${peso(g.k)}</td><td>${peso(round(g.v))}</td><td>${g.top.n}</td></tr>`).join("")}</table><h4>Every niche (${L.length}), highest profit first</h4><table><tr><th>Niche</th><th>Category</th><th>Capital</th><th>Profit ${per}</th><th>Payback (working days)</th></tr>${best.map(o=>`<tr><td>${o.n}</td><td>${o.c}</td><td>${peso(o.k)}</td><td>${peso(E(o))}</td><td>${payback(o)}</td></tr>`).join("")}</table>`;
 }
 function line(){
  const A=[N[+S.a],N[+S.b]],W=Math.max(320,$("c-line").clientWidth),H=280,l=58,r=64,t=12,b=28;
