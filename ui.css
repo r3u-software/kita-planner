@@ -64,30 +64,28 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 .trio #c-cat,.trio #c-top,.trio #c-roi{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .trio .hb{grid-template-columns:minmax(0,52%) 1fr auto;gap:6px;font-size:12px}
 
-/* spreadsheet view */
-#numbers{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 24px rgba(15,23,60,.08);overflow:hidden}
 footer{margin-top:24px;border-top:1px solid var(--line)}
-.xgrid{max-height:520px;overflow:auto;border-top:2px solid var(--accent)}
-.xl{--hd:color-mix(in srgb,var(--ink) 8%,var(--bg));width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}
-.xl th,.xl td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 9px;text-align:left;white-space:nowrap;background:var(--bg);color:var(--ink)}
-.xl .num{text-align:right}
-.xl thead th{position:sticky;top:0;z-index:2;background:var(--hd);height:22px;box-sizing:border-box}
-.xl .letters th{text-align:center;font:600 11px/1 var(--d,inherit);color:var(--mute)}
-.xl .heads th{top:22px;font-weight:700;padding:0}.xl .heads th:first-child{text-align:center}
-.xl .heads button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 9px;cursor:pointer}.xl .heads button:focus-visible{outline:2px solid var(--accent)}.xl .heads i{font-style:normal;font-size:9px;color:var(--mute)}
-.xl tbody th,.xl thead th:first-child{position:sticky;left:0;width:36px;min-width:36px;text-align:center;background:var(--hd);color:var(--mute);font-weight:500;z-index:1}
-.xl thead th:first-child{z-index:3}
-.xl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
-.xl tbody tr{cursor:pointer}.xl tbody tr:hover td,.xl tbody tr:focus td{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
-.xfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:6px 12px;font-size:11.5px;color:var(--mute);background:var(--soft)}
 /* the spreadsheet has its own page */
 body[data-view=table] footer{display:none}
 #v-table #numbers{margin:4px 0 20px}#v-table .xbar{border-top:0}
-#v-table .xgrid{max-height:max(360px,calc(100vh - 290px))}
-.xl tbody tr:nth-child(odd) td{background:var(--bg)}
-.xl tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
-.xl tbody tr:hover td,.xl tbody tr:focus td{background:color-mix(in srgb,var(--accent) 30%,var(--bg))}
-#v-table .xl{margin:0}
-#v-table .xgrid{max-height:max(360px,calc(100vh - 335px))}
 
-#v-table .xgrid{max-height:max(360px,calc(100vh - 235px));border-top:3px solid var(--accent)}
+
+/* modern table */
+#numbers{border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 14px 40px rgba(15,23,60,.10);overflow:hidden}
+#v-table .xgrid{overflow:auto;max-height:max(360px,calc(100vh - 240px));padding:0 10px}
+.xl{width:100%;margin:0;border-collapse:separate;border-spacing:0 4px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.xl th,.xl td{border:0;padding:11px 14px;text-align:left;white-space:nowrap;background:transparent}
+.xl .num{text-align:right}
+.xl thead th{position:sticky;top:0;z-index:2;background:var(--bg);padding:0;border-bottom:2px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.xl thead th:first-child{padding:0 14px;text-align:center;color:var(--mute);font-size:11px}
+.xl thead button{all:unset;display:block;width:100%;box-sizing:border-box;padding:14px;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.xl thead button:hover,.xl thead [aria-sort$=ing] button{color:var(--accent)}.xl thead button:focus-visible{outline:2px solid var(--accent);border-radius:8px}.xl thead i{font-style:normal;font-size:9px}
+.xl tbody th{width:52px;text-align:center}.xl tbody th span{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--mute);font:600 11.5px var(--d,inherit)}
+.xl tbody tr{cursor:pointer}
+.xl tbody tr>*:first-child{border-radius:12px 0 0 12px}.xl tbody tr>*:last-child{border-radius:0 12px 12px 0}
+.xl tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.xl tbody tr:hover>*,.xl tbody tr:focus>*{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+.xl tbody tr:nth-child(even) th span{background:var(--bg)}
+.xl .name{font-weight:700}.xl .gain{font-weight:700;color:var(--accent)}.xl small{color:var(--mute);font-size:11px}
+.xl .pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.xfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:10px 18px;font-size:11.5px;color:var(--mute);border-top:1px solid var(--line)}
