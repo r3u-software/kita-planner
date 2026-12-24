@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kita Planner: peso business niches</title>
 <meta name="claude:search" content="An idea library of business, farming, virtual assistant and freelance niches in the Philippines with estimated peso capital and earnings, pros and cons, and step checklists. Search by category and subcategory, compare VA and freelancer pay, view charts, find a fit and save a personal plan.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* see layout note at end of style */
 :root{--bg:#f2f6f4;--card:#ffffff;--ink:#10231f;--mute:#546863;--line:#d5e0dc;--teal:#0b6b5a;--s1:#2a78d6;--s2:#eb6834;--mango:#f4b400;--chili:#c2412d;--soft:#e3efea;--onteal:#ffffff;
@@ -127,16 +127,38 @@ main{padding:0 16px 10px}main h2{margin:14px 0 4px}
 .dia{display:flex;align-items:stretch;gap:6px}.dia div{flex:1 1 0;min-width:0;border:2px solid var(--teal);border-radius:10px;padding:10px;font-size:13px;text-align:center}.dia div.q{border-color:var(--mango);border-style:dashed}.dia b{display:block;font:800 15px var(--d);margin-bottom:4px}
 .dia i{align-self:center;flex:none;font-style:normal;color:var(--mute);font-size:20px}.dia i:before{content:"→"}
 @media (max-width:1100px){.dia{flex-direction:column}.dia div{flex:none}.dia i:before{content:"↓"}}
+
+/* R3U look: soft colour wash, glass panels, floating top bar, switchable accent themes */
+:root{--accent:#4f6bed;--accent2:#22d3ee;--bg:#edf1fb;--solid:#fff;--card:rgba(255,255,255,.72);--ink:#131a33;--mute:#59637f;--line:rgba(79,95,150,.18);--soft:rgba(99,115,180,.11);--shadow:0 8px 28px rgba(31,45,100,.10);--teal:var(--accent);--onteal:#fff}
+:root[data-accent="emerald"]{--accent:#08805a;--accent2:#34d399}:root[data-accent="purple"]{--accent:#7c3aed;--accent2:#c084fc}:root[data-accent="crimson"]{--accent:#d11d48;--accent2:#fb7185}:root[data-accent="sunset"]{--accent:#b45309;--accent2:#fbbf24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090b14;--solid:#141829;--card:rgba(24,29,50,.72);--ink:#eef0f8;--mute:#9aa1bb;--line:rgba(160,172,230,.16);--soft:rgba(140,155,230,.12);--shadow:0 8px 28px rgba(0,0,0,.35);--teal:color-mix(in srgb,var(--accent) 62%,white);--onteal:#0a0c14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#090b14;--solid:#141829;--card:rgba(24,29,50,.72);--ink:#eef0f8;--mute:#9aa1bb;--line:rgba(160,172,230,.16);--soft:rgba(140,155,230,.12);--shadow:0 8px 28px rgba(0,0,0,.35);--teal:color-mix(in srgb,var(--accent) 62%,white);--onteal:#0a0c14;color-scheme:dark}
+body{font-family:Inter,'Public Sans',system-ui,sans-serif;background:radial-gradient(60% 50% at 0 0,color-mix(in srgb,var(--accent) 17%,transparent),transparent),radial-gradient(50% 45% at 100% 0,color-mix(in srgb,var(--accent2) 19%,transparent),transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+.side,.top,.panel,.tile,.card,.flow div{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel,.tile,.card{border-radius:16px;box-shadow:var(--shadow)}
+.side{background:var(--card)}
+.top{background:var(--card);margin:10px 16px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);top:8px;padding:8px 12px}
+.card{transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.side .nav a[aria-current],.seg button[aria-pressed="true"],.more{background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:#fff;border-color:transparent}
+.pic{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent))}
+dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font:800 12px var(--d);margin-right:8px;vertical-align:middle}
+.brand{font-size:18px}.brand span.logo{color:#fff}
+.top #q{flex:1 1 220px;min-width:0;max-width:420px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.tools{display:flex;gap:6px;align-items:center}.tools button{border:2px solid transparent;border-radius:50%;width:22px;height:22px;padding:0}.tools button[aria-pressed="true"]{border-color:var(--ink)}
+.tools #mode{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:16px}
+.top .stats{flex-basis:100%}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="sh"><div class="brand">Kita <span>Planner</span></div><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
+<div class="sh"><div class="brand"><span class="logo">R3U</span>Kita <span>Planner</span></div><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <div id="filterbox">
 <div class="filters">
-<input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches">
+
 <select id="sub" aria-label="Subcategory"></select>
 <select id="cap" aria-label="Starting capital"><option value="1e9">Any capital</option><option value="2000">Up to ₱2,000</option><option value="10000">Up to ₱10,000</option><option value="30000">Up to ₱30,000</option><option value="100000">Up to ₱100,000</option></select>
 <select id="pace" aria-label="Sales pace"><option value="low">Slow sales</option><option value="mid">Typical sales</option><option value="high">Strong sales</option></select>
@@ -146,7 +168,7 @@ main{padding:0 16px 10px}main h2{margin:14px 0 4px}
 <div class="cats" id="cats" role="group" aria-label="Category"></div></div>
 </aside>
 <div class="content">
-<div class="top"><div class="seg" id="periods" role="group" aria-label="Earnings period"></div><div class="stats" id="stats"></div></div>
+<div class="top"><input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches"><div class="tools"><button type="button" data-acc="ocean" aria-label="Ocean theme" title="Ocean" style="background:#4f6bed"></button><button type="button" data-acc="emerald" aria-label="Emerald theme" title="Emerald" style="background:#08805a"></button><button type="button" data-acc="purple" aria-label="Royal Purple theme" title="Royal Purple" style="background:#7c3aed"></button><button type="button" data-acc="crimson" aria-label="Crimson theme" title="Crimson" style="background:#d11d48"></button><button type="button" data-acc="sunset" aria-label="Sunset theme" title="Sunset" style="background:#b45309"></button><button type="button" id="mode" aria-label="Switch light or dark">◐</button></div><div class="seg" id="periods" role="group" aria-label="Earnings period"></div><div class="stats" id="stats"></div></div>
 <main>
 <section id="v-ideas">
 <h2 id="count"></h2><p class="sub" id="take"></p>
@@ -233,7 +255,7 @@ const daily=(o,pace=S.pace)=>o.d*{low:.5,mid:1,high:1.6}[pace];
 const earn=(o,i,pace)=>round(daily(o,pace)*wd(i));
 const payback=o=>Math.ceil(o.k/daily(o));
 const starBtn=o=>`<button class="star" data-star="${N.indexOf(o)}" aria-pressed="${plan.includes(o.n)}">${plan.includes(o.n)?"★ In my plan":"☆ Add to plan"}</button>`;
-const pic=o=>`<div class="pic"><img src="data:image/svg+xml,${encodeURIComponent(ART[PIC[o.n]]||"")}" alt="" loading="lazy" width="52" height="52"></div>`;
+const pic=o=>`<div class="pic"><img src="data:image/svg+xml,${encodeURIComponent(ART[PIC[o.n]]||"")}" alt="" width="52" height="52"></div>`;
 function card(o,max){const v=earn(o,S.p),g=(done[o.n]||[]).filter(Boolean).length;return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}">${pic(o)}<div class="tag"><span>${o.c}${o.group?" · "+o.sub:""}</span></div><h3>${o.n}</h3><div>${o.p}</div><div class="capbox"><span>Capital needed</span><b>${peso(o.k)}</b></div><div><div class="money">${peso(v)}</div><div class="tag">${o.pay?"pay":"profit"} ${P[S.p][1]}</div></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,v/(max||v)*100))}%"></i></div><div class="tag"><span>Pro: ${o.pro}</span></div><div class="tag"><span>Con: ${o.con}</span></div><div class="meta">${starBtn(o)}<span>${g?g+" of "+o.s.length+" steps done":o.cycle?"Harvest: "+o.cycle:"Payback ~"+payback(o)+" working days"}</span></div></div>`}
 function filtered(){const q=S.q.toLowerCase();return N.filter(o=>(!S.cat||o.c==S.cat)&&(!S.sub||o.sub==S.sub)&&o.k<=+S.cap&&(o.n+" "+o.p+" "+o.c+" "+o.sub).toLowerCase().includes(q))}
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -359,13 +381,17 @@ document.addEventListener("click",e=>{tip.style.display="none";const t=e.target.
 document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();S.open=+e.target.dataset.n;detail()}});
 $("dlg").addEventListener("close",()=>{S.open=null;render()});
 $("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done)});
-KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;render()}));
+KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;if(k=="q"&&S.view!="ideas"&&S.view!="analytics"){S.view="ideas";location.hash="ideas"}render()}));
 const opts=N.map((o,i)=>`<option value="${i}">${o.n}</option>`).join("");
 [["a","a"],["bb","b"]].forEach(([id,k])=>{$(id).innerHTML=opts;$(id).addEventListener("input",e=>{S[k]=e.target.value;line()})});
 let mini=false;try{mini=JSON.parse(localStorage.getItem("kita-mini"))===true}catch(e){}
 function side(){document.querySelector(".app").classList.toggle("mini",mini);const t=$("tog");t.textContent=mini?"»":"«";t.setAttribute("aria-expanded",!mini);t.setAttribute("aria-label",mini?"Expand sidebar":"Collapse sidebar");t.title=t.getAttribute("aria-label")}
 $("tog").addEventListener("click",()=>{mini=!mini;save("kita-mini",mini);side();render()});
 side();
+let look={};try{look=JSON.parse(localStorage.getItem("kita-look"))||{}}catch(e){}
+function paint(){const d=document.documentElement;d.dataset.accent=look.acc||"ocean";if(look.mode)d.dataset.theme=look.mode;document.querySelectorAll("[data-acc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.acc==d.dataset.accent))}
+document.querySelector(".tools").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.acc)look.acc=t.dataset.acc;else{const now=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");look.mode=now=="dark"?"light":"dark"}save("kita-look",look);paint()});
+paint();
 const route=()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]==h))S.view=h};
 addEventListener("hashchange",()=>{route();render();scrollTo(0,0)});
 function start(saved){Object.assign(S,saved&&saved.S);route();
