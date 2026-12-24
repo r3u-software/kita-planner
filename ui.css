@@ -43,7 +43,7 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 /* sliding category row, no scrollbars */
 #filterbox .cats{display:flex;overflow-x:auto;flex:1;min-width:0;margin:0;padding:2px 0;scrollbar-width:none}#filterbox .cats::-webkit-scrollbar{display:none}
 .run{display:flex;gap:6px;width:max-content}
-.catrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}#play{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:11px}
+.catrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 #filterbox .filters,.side .nav,.side{scrollbar-width:none}#filterbox .filters::-webkit-scrollbar,.side .nav::-webkit-scrollbar,.side::-webkit-scrollbar{display:none}
 /* numbers table: open at first view, kept to a readable height */
 #numbers #atable{max-height:460px;overflow:auto}#numbers #atable th{position:sticky;top:0;background:var(--card-solid,#fff);z-index:1}

@@ -164,7 +164,7 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
-<link rel="stylesheet" href="ui.css?v=10">
+<link rel="stylesheet" href="ui.css?v=12">
 </head>
 <body>
 <div class="app">
@@ -174,7 +174,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <div class="sfoot" id="sfoot"><button type="button" id="gear" aria-haspopup="dialog" aria-label="Appearance settings" title="Appearance"><span></span></button><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
 </aside>
 <div class="content">
-<div class="top"><h1 id="ptitle">Analytics</h1><input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches"><label class="per">Earnings per<select id="periods"></select></label><div class="stats" id="stats"></div></div>
+<div class="top"><h1 id="ptitle">Analytics</h1><input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches"><label class="per">Show profit for<select id="periods"></select></label><div class="stats" id="stats"></div></div>
 <main>
 <div id="filterbox">
 <div class="filters">
@@ -183,7 +183,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <select id="cap" aria-label="Starting capital"><option value="1e9">Any capital</option><option value="2000">Up to ₱2,000</option><option value="10000">Up to ₱10,000</option><option value="30000">Up to ₱30,000</option><option value="100000">Up to ₱100,000</option></select>
 <select id="start" aria-label="Business stage"><option value="new">New business (slow first 3 months)</option><option value="old">Established (steady sales)</option></select>
 <select id="pace" aria-label="Sales pace"><option value="low">Slow sales</option><option value="mid">Typical sales</option><option value="high">Strong sales</option></select>
-<select id="days" aria-label="Working days per week"><option value="2">2 days a week</option><option value="5">5 days a week</option><option value="6">6 days a week</option><option value="7">7 days a week</option></select>
+<select id="days" aria-label="Working days per week"><option value="2">I work 2 days a week</option><option value="5">I work 5 days a week</option><option value="6">I work 6 days a week</option><option value="7">I work 7 days a week</option></select>
 <select id="sort" aria-label="Sort"><option value="rec">Sort: grouped</option><option value="earn">Highest earnings</option><option value="cap">Lowest capital</option><option value="fast">Fastest payback</option></select>
 </div>
 <div class="catrow"><div class="cats" id="cats" role="group" aria-label="Category"></div></div></div>
@@ -255,7 +255,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js?v=10"></script><script src="new.js?v=10"></script><script src="more.js?v=10"></script><script src="ideas.js?v=10"></script><script src="pc.js?v=10"></script><script src="plan.js?v=10"></script><script src="art.js?v=10"></script><script src="extra.js?v=10"></script>
+<script src="old.js?v=12"></script><script src="new.js?v=12"></script><script src="more.js?v=12"></script><script src="ideas.js?v=12"></script><script src="pc.js?v=12"></script><script src="plan.js?v=12"></script><script src="art.js?v=12"></script><script src="extra.js?v=12"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
@@ -358,13 +358,11 @@ const NI=Object.fromEntries(Object.entries({analytics:'<path d="M5 20v-8M12 20V4
 function ticker(){const box=$("cats");if(!box.firstChild){const set=copy=>`<div class="run" ${copy?'aria-hidden="true"':""}>${["",...CATS].map(c=>`<button type="button" class="chip" data-c="${c}" ${copy?'tabindex="-1"':""}>${c||"All"} (${c?N.filter(o=>o.c==c).length:N.length})</button>`).join("")}</div>`;box.innerHTML=set();glide(box)}
  box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==S.cat))}
 /* moves the row by script, so it also runs when the device has animation effects switched off */
-let still=false;
 function glide(box){let x=0,dir=1,last=0,rest=0,hold=false;
- const btn=document.createElement("button");btn.type="button";btn.id="play";const label=()=>{btn.textContent=still?"▶":"❚❚";btn.setAttribute("aria-label",still?"Start sliding categories":"Pause sliding categories")};label();btn.onclick=()=>{still=!still;label()};box.before(btn);
  box.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse")hold=true});box.addEventListener("pointerleave",()=>hold=false);
  box.addEventListener("touchstart",()=>hold=true,{passive:true});["touchend","touchcancel"].forEach(v=>box.addEventListener(v,()=>setTimeout(()=>hold=false,2500),{passive:true}));
  const step=t=>{const dt=Math.min(t-(last||t),60);last=t;const max=box.scrollWidth-box.clientWidth;
-  if(still||hold||box.querySelector(":focus-visible")||max<=0)x=box.scrollLeft;
+  if(hold||box.querySelector(":focus-visible")||max<=0)x=box.scrollLeft;
   else if(t>rest){x=Math.max(0,Math.min(max,x+dir*dt*.035));box.scrollLeft=x;if(x>=max||x<=0){dir=x>=max?-1:1;rest=t+1500}}
   requestAnimationFrame(step)};requestAnimationFrame(step)}
 function render(){
