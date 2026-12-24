@@ -42,8 +42,8 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 @media (max-width:760px){.mini .sh .brand{font-size:18px}.mini .logo{margin-right:8px}}
 /* sliding category ticker, no scrollbars */
 #filterbox .cats{display:block;overflow:hidden;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.belt{display:flex;width:max-content;animation:slide linear infinite}.run{display:flex;gap:6px;padding-right:6px}
-@keyframes slide{to{transform:translateX(-50%)}}
+#filterbox .cats{container-type:inline-size}.belt{display:flex;width:max-content;animation:slide linear infinite alternate}.run{display:flex;gap:6px;padding-right:6px}
+@keyframes slide{0%,4%{transform:translateX(0)}96%,100%{transform:translateX(min(0px,100cqw - 100%))}}
 #cats:hover .belt,#cats:active .belt,#cats:has(:focus-visible) .belt{animation-play-state:paused}
 #filterbox .filters,.side .nav,.side{scrollbar-width:none}#filterbox .filters::-webkit-scrollbar,.side .nav::-webkit-scrollbar,.side::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){#filterbox .cats{-webkit-mask-image:none;mask-image:none}.belt{animation:none;width:auto}.run{flex-wrap:wrap}.run[aria-hidden]{display:none}}
