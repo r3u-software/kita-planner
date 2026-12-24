@@ -164,26 +164,30 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
+<link rel="stylesheet" href="ui.css">
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="sh"><div class="brand"><span class="logo">R3U</span>Kita <span>Planner</span></div><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
+<div class="sh"><div class="brand"><span class="logo">R3U</span>Kita <span>Planner</span></div></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="sfoot" id="sfoot"><button type="button" id="gear" aria-haspopup="dialog" aria-label="Appearance settings" title="Appearance"><span></span></button><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
+</aside>
+<div class="content">
+<div class="top"><h1 id="ptitle">Analytics</h1><input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches"><label class="per">Earnings per<select id="periods"></select></label><div class="stats" id="stats"></div></div>
+<main>
 <div id="filterbox">
 <div class="filters">
 
 <select id="sub" aria-label="Subcategory"></select>
 <select id="cap" aria-label="Starting capital"><option value="1e9">Any capital</option><option value="2000">Up to ₱2,000</option><option value="10000">Up to ₱10,000</option><option value="30000">Up to ₱30,000</option><option value="100000">Up to ₱100,000</option></select>
+<select id="start" aria-label="Business stage"><option value="new">New business (slow first 3 months)</option><option value="old">Established (steady sales)</option></select>
 <select id="pace" aria-label="Sales pace"><option value="low">Slow sales</option><option value="mid">Typical sales</option><option value="high">Strong sales</option></select>
 <select id="days" aria-label="Working days per week"><option value="2">2 days a week</option><option value="5">5 days a week</option><option value="6">6 days a week</option><option value="7">7 days a week</option></select>
 <select id="sort" aria-label="Sort"><option value="rec">Sort: grouped</option><option value="earn">Highest earnings</option><option value="cap">Lowest capital</option><option value="fast">Fastest payback</option></select>
 </div>
 <div class="cats" id="cats" role="group" aria-label="Category"></div></div>
-</aside>
-<div class="content">
-<div class="top"><input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches"><button type="button" id="gear" aria-haspopup="dialog" aria-label="Appearance settings" title="Appearance"></button><label class="per">Earnings per<select id="periods"></select></label><div class="stats" id="stats"></div></div>
-<main>
+
 <section id="v-ideas">
 <h2 id="count"></h2><p class="sub" id="take"></p>
 <div class="grid" id="grid"></div><button class="more" id="more">Show more ideas</button>
@@ -202,16 +206,16 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <div class="panel"><h3>Ideas by category</h3><p>Share of the ideas shown.</p><div id="p-cat"></div></div>
 <div class="panel"><h3>Where the work happens</h3><p>Online, food, farming or other work on the ground.</p><div id="p-type"></div></div>
 <div class="panel"><h3>How fast capital comes back</h3><p>Working days needed to earn back the starting money, at your sales pace.</p><div id="p-pay"></div></div>
+<div class="panel"><h3>How much capital you need</h3><p>Number of niches in each starting range.</p><div id="c-range"></div></div>
 <div class="panel wide"><h3>Diagram: from idea to income</h3><p>Follow the arrows. Go back a step when the answer is no.</p><div class="dia">
 <div><b>Pick 1 or 2 ideas</b>Match your skill, space and money</div><i></i><div><b>Ask 10 buyers</b>Or read 10 job posts</div><i></i><div class="q"><b>Will they pay?</b>No: pick another idea<br>Yes: continue</div><i></i><div><b>Start small</b>Record every peso</div><i></i><div class="q"><b>Profit after 30 days?</b>No: change price or product<br>Yes: continue</div><i></i><div><b>Register and grow</b>Permits, then reinvest</div></div></div>
 <div class="panel"><h3>Average profit by category</h3><p>Which type of business earns more.</p><div id="c-cat"></div></div>
 <div class="panel"><h3>Top 10 earners</h3><p>Click a bar to open its plan.</p><div id="c-top"></div></div>
 <div class="panel"><h3>Best return on capital</h3><p>Profit in 30 days for every ₱1 of starting capital. Skills, time and demand still matter.</p><div id="c-roi"></div></div>
-<div class="panel"><h3>How much capital you need</h3><p>Number of niches in each starting range.</p><div id="c-range"></div></div>
 <div class="panel wide"><h3>Capital needed for each niche</h3><p>Tap a slice or a range to list its niches and their capital.</p><div class="capsplit"><div id="p-cap"></div><div><h3 id="bandt"></h3><div id="c-cap"></div></div></div></div>
 
 <div class="panel wide"><h3>Capital compared with profit</h3><p>Each dot is a niche. Higher and further left means more profit for less money. Hover or tap a dot.</p><div id="c-dot"></div></div>
-<div class="panel wide"><h3>Compare two niches over one year</h3><p>Running total of profit after taking out the starting capital. Below zero means not yet paid back. It assumes the same sales every month, with no slow start.</p>
+<div class="panel wide"><h3>Compare two niches over one year</h3><p>Running total of profit after taking out the starting capital. Below zero means not yet paid back. Choose “New business” in the filters to include a slow first 3 months.</p>
 <div class="pair"><label><span class="key"></span><select id="a" aria-label="First niche"></select></label><label><span class="key b"></span><select id="bb" aria-label="Second niche"></select></label></div><div id="c-line"></div></div>
 </div>
 <details><summary>View the numbers as a table</summary><div class="scroll" id="atable"></div></details>
@@ -224,7 +228,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <label>What matters most<select id="want"><option value="earn">Higher earnings</option><option value="fast">Getting capital back fast</option><option value="cheap">Spending as little as possible</option></select></label>
 </div>
 <div class="grid" id="fit" style="margin-top:12px"></div>
-<h2>My plan</h2><p class="sub" id="plansum"></p><div class="grid" id="plan"></div>
+<h2>My plan</h2><p class="sub" id="plansum"></p><div class="scroll" id="compare"></div><div class="grid" id="plan"></div>
 <h2>How to follow a plan</h2>
 <div class="flow">
 <div><b>1. Pick at most two</b>One for cash now, one to grow.</div><div><b>2. Test, days 1–3</b>Ask 10 possible buyers or read 10 job posts.</div><div><b>3. Start small</b>Spend only the capital and record every peso.</div><div><b>4. Tick the steps</b>Open a niche and check them off.</div><div><b>5. Register</b>DTI, barangay, mayor's permit and BIR. Food and chemicals need more.</div><div><b>6. Review monthly</b>Keep, fix or drop it based on your real numbers.</div>
@@ -244,14 +248,14 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <li><a href="https://hiretalent.ph/salary-guide-for-hiring-filipino-virtual-assistants/">HireTalent.ph: salary guide (in US dollars)</a></li>
 </ul>
 <p>The job, supplier and agency links inside each idea open a search or an official home page. They do not promise that an opening exists today, and they were not individually tested.</p></section>
-<footer>All capital and earnings figures are planning estimates, before taxes and permit fees. They are not guaranteed, and apart from the general pay sources linked under Pay guide they are my own assumptions, not surveyed data. Farm income arrives at harvest, so daily and weekly figures there are averages only. Your plan and ticks are saved in this browser only. Illustrations: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0.</footer>
+<footer>All capital and earnings figures are planning estimates, before taxes and permit fees. They are not guaranteed, and apart from the general pay sources linked under Pay guide they are my own assumptions, not surveyed data. Farm income arrives at harvest, so daily and weekly figures there are averages only. Permit fees, slow-start percentages and risk scores are rough planning assumptions. Your plan and ticks are saved in this browser only. Illustrations: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0.</footer>
 </main>
 </div></div>
 <div id="tip"></div>
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js"></script><script src="new.js"></script><script src="pc.js"></script><script src="plan.js"></script><script src="art.js"></script>
+<script src="old.js"></script><script src="new.js"></script><script src="more.js"></script><script src="pc.js"></script><script src="plan.js"></script><script src="art.js"></script><script src="extra.js"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
@@ -260,19 +264,27 @@ NEW.forEach(o=>{o.s=[o.first,...o.steps];let left=o.k;o.buy=o.split.map(([a,p],j
 const CATS=[...new Set(N.map(o=>o.c))].sort((a,b)=>(b=="Virtual assistant")-(a=="Virtual assistant")||(b=="Freelance skills")-(a=="Freelance skills"));
 const P=[["1 day","per day"],["1 week","per week"],["15 days","per 15 days"],["30 days","per 30 days"],["Quarter","per quarter"],["6 months","per 6 months"],["1 year","per year"]];
 const VIEWS=[["analytics","Analytics"],["ideas","Ideas"],["pay","Pay guide"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
-const KEYS=["q","sub","cap","pace","days","sort","have","money","want"];
-let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
+const KEYS=["q","sub","cap","pace","start","days","sort","have","money","want"];
+let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",start:"new",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
 try{done=JSON.parse(localStorage.getItem("kita-steps"))||{};plan=JSON.parse(localStorage.getItem("kita-plan"))||[]}catch(e){}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const $=i=>document.getElementById(i),peso=v=>"₱"+Math.round(v).toLocaleString("en-PH");
 const round=v=>{const u=v<1000?10:v<20000?100:500;return Math.round(v/u)*u};
 const wd=i=>i==0?1:S.days*[0,1,15/7,30/7,13,26,52][i];
 const daily=(o,pace=S.pace)=>o.d*{low:.5,mid:1,high:1.6}[pace];
-const earn=(o,i,pace)=>round(daily(o,pace)*wd(i));
-const payback=o=>Math.ceil(o.k/daily(o));
+const perMonth=()=>S.days*52/12;
+const eff=d=>{if(S.start!="new")return d;let t=0,m=0;while(d>0){const c=Math.min(d,perMonth());t+=c*(RAMP[m]??1);d-=c;m++}return t};
+const earn=(o,i,pace)=>round(daily(o,pace)*eff(wd(i)));
+const payback=o=>{const need=o.k/daily(o);if(S.start!="new")return Math.ceil(need);let d=0,t=0;while(t<need&&d<5000){t+=RAMP[Math.floor(d/perMonth())]??1;d++}return d};
 const starBtn=o=>`<button class="star" data-star="${N.indexOf(o)}" aria-pressed="${plan.includes(o.n)}">${plan.includes(o.n)?"★ In my plan":"☆ Add to plan"}</button>`;
 const pic=o=>`<div class="pic"><img src="data:image/svg+xml,${encodeURIComponent(ART[PIC[o.n]]||"")}" alt="" width="52" height="52"></div>`;
-function card(o,max){const v=earn(o,S.p),g=(done[o.n]||[]).filter(Boolean).length;return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}">${pic(o)}<div class="tag"><span>${o.c}${o.group?" · "+o.sub:""}</span></div><h3>${o.n}</h3><div>${o.p}</div><div class="capbox"><span>Capital needed</span><b>${peso(o.k)}</b></div><div><div class="money">${peso(v)}</div><div class="tag">${o.pay?"pay":"profit"} ${P[S.p][1]}</div></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,v/(max||v)*100))}%"></i></div><div class="tag"><span>Pro: ${o.pro}</span></div><div class="tag"><span>Con: ${o.con}</span></div><div class="meta">${starBtn(o)}<span>${g?g+" of "+o.s.length+" steps done":o.cycle?"Harvest: "+o.cycle:"Payback ~"+payback(o)+" working days"}</span></div></div>`}
+const dots=o=>`<span class="risk r${RISK(o)}" data-tip="Risk: ${RISKNAME[RISK(o)]} (my rating)">${[1,2,3,4,5].map(i=>`<i class="${i<=RISK(o)?"on":""}"></i>`).join("")}<small>${RISKNAME[RISK(o)]} risk</small></span>`;
+const total=o=>PHASES(o).reduce((t,p)=>t+p[1].length,0);
+function card(o){const g=(done[o.n]||[]).filter(Boolean).length,T=total(o);return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}">
+<div class="chead">${pic(o)}<div><h3>${o.n}</h3><div class="tag">${o.group?o.sub:o.c}</div></div></div><p>${o.p}</p>
+<div class="nums"><div><small>Capital</small><b>${peso(o.k)}</b></div><div><small>${o.pay?"Pay":"Profit"} ${P[S.p][1]}</small><b class="money">${peso(earn(o,S.p))}</b></div></div>
+<div class="tag pro">+ ${o.pro}</div><div class="tag con">− ${o.con}</div>${dots(o)}
+<div class="meta">${starBtn(o)}<span>${g?g+"/"+T+" steps":o.cycle?"Harvest "+o.cycle:"Payback ~"+payback(o)+" days"}</span></div><div class="prog"><i style="width:${g/T*100}%"></i></div></div>`}
 function filtered(){const q=S.q.toLowerCase();return N.filter(o=>(!S.cat||o.c==S.cat)&&(!S.sub||o.sub==S.sub)&&o.k<=+S.cap&&(o.n+" "+o.p+" "+o.c+" "+o.sub).toLowerCase().includes(q))}
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const short=v=>{const n=Math.abs(v),t=n>=1e6?+(n/1e6).toFixed(1)+"M":n>=1e3?+(n/1e3).toFixed(1)+"k":Math.round(n);return (v<0?"-":"")+"₱"+t};
@@ -301,22 +313,22 @@ function pies(L){
  capList(L);
  pie("p-pay",[["10 days or less",0,10],["11–20 days",10,20],["21–40 days",20,40],["41–80 days",40,80],["Over 80 days",80,1e9]].map(([l,a,b],i)=>[l,L.filter(o=>payback(o)>a&&payback(o)<=b).length,col[i]]));
  const kind=o=>o.pay||["Online and digital","Digital products"].includes(o.c)?0:/food/i.test(o.c)?1:/^Farm/.test(o.c)?2:3;
- pie("p-type",["Online work","Food","Farming","Services, retail, crafts, rentals"].map((l,i)=>[l,L.filter(o=>kind(o)==i).length,col[i]]));
+ pie("p-type",["Online work","Food","Farming","Services, retail and other"].map((l,i)=>[l,L.filter(o=>kind(o)==i).length,col[i]]));
 }
 function analytics(L){
  if(!L.length){$("ansub").textContent="No niche matches your filters.";["tiles","p-pay","p-cat","p-cap","p-type","c-cat","c-top","c-cap","c-dot","c-roi","c-range","atable"].forEach(i=>$(i).innerHTML="");line();return}
  $("ansub").hidden=false;
  pies(L);
  const per=P[S.p][1],E=o=>earn(o,S.p),idx=o=>N.indexOf(o),mo=o=>earn(o,3);
- $("ansub").textContent=`Based on the ${L.length} niches matching your filters, ${per}. These charts summarise my estimates, not surveyed market data.`;
+ $("ansub").textContent=`Based on the ${L.length} niches matching your filters, ${per}. ${S.start=="new"?"New-business figures: the first 3 months are lower. ":""}These charts summarise my estimates, not surveyed market data.`;
  const best=[...L].sort((a,b)=>E(b)-E(a)),roi=[...L].sort((a,b)=>mo(b)/b.k-mo(a)/a.k);
- $("tiles").innerHTML=[["Middle profit, "+per,peso(med(L.map(E)))],["Middle starting capital",peso(med(L.map(o=>o.k)))],["Middle payback",Math.ceil(med(L.map(o=>o.k/daily(o))))+" working days"],["Under ₱10,000 to start",L.filter(o=>o.k<=10000).length+" of "+L.length]].map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join("");
+ $("tiles").innerHTML=[["Middle profit, "+per,peso(med(L.map(E)))],["Middle starting capital",peso(med(L.map(o=>o.k)))],["Middle payback",Math.ceil(med(L.map(payback)))+" working days"],["Under ₱10,000 to start",L.filter(o=>o.k<=10000).length+" of "+L.length]].map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join("");
  const cats=CATS.map(c=>{const g=L.filter(o=>o.c==c);return g.length&&{l:c,v:g.reduce((t,o)=>t+E(o),0)/g.length,g}}).filter(Boolean).sort((a,b)=>b.v-a.v);
  $("c-cat").innerHTML=bars(cats.map(c=>({l:c.l,v:c.v,t:short(c.v),tip:`${c.l}\n${c.g.length} niches, average ${peso(c.v)}`})));
  const row=(o,v,t)=>({l:o.n,n:idx(o),v,t,tip:`${o.n}\nStart ${peso(o.k)}\n${peso(E(o))} ${per}`});
  $("c-top").innerHTML=bars(best.slice(0,10).map(o=>row(o,E(o),short(E(o)))));
  $("c-roi").innerHTML=bars(roi.slice(0,10).map(o=>row(o,mo(o)/o.k,"₱"+(mo(o)/o.k).toFixed(1))));
- $("c-range").innerHTML=bars([["Up to ₱2,000",0,2000],["₱2,001–5,000",2000,5000],["₱5,001–10,000",5000,10000],["₱10,001–30,000",10000,30000],["₱30,001–100,000",30000,1e5],["Over ₱100,000",1e5,1e12]].map(([l,a,b])=>{const c=L.filter(o=>o.k>a&&o.k<=b).length;return{l,v:c,t:c,tip:`${l}: ${c} niches`}}));
+ pie("c-range",[["Up to ₱2,000",0,2000],["₱2,001–5,000",2000,5000],["₱5,001–10,000",5000,10000],["₱10,001–30,000",10000,30000],["₱30,001–100,000",30000,1e5],["Over ₱100,000",1e5,1e12]].map(([l,a,b],i)=>[l,L.filter(o=>o.k>a&&o.k<=b).length,"c"+((i+1)%6)]));
  /* scatter: log capital */
  const W=Math.max(320,$("c-dot").clientWidth),H=320,l=52,r=14,t=10,b=40;
  const step=nice(Math.max(...L.map(E),1)),ym=step*4,lo=Math.log10(800),hi=Math.log10(400000);
@@ -329,7 +341,7 @@ function analytics(L){
 }
 function line(){
  const A=[N[+S.a],N[+S.b]],W=Math.max(320,$("c-line").clientWidth),H=280,l=58,r=64,t=12,b=28;
- const D=A.map(o=>Array.from({length:13},(_,m)=>daily(o)*S.days*52/12*m-o.k));
+ const D=A.map(o=>Array.from({length:13},(_,m)=>daily(o)*eff(S.days*52/12*m)-o.k));
  const all=D.flat(),step=nice(Math.max(...all)-Math.min(...all,0)),y0=Math.floor(Math.min(0,...all)/step)*step,y1=Math.ceil(Math.max(...all)/step)*step;
  const X=m=>l+m/12*(W-l-r),Y=v=>t+(y1-v)/(y1-y0)*(H-t-b);
  let g="";for(let v=y0;v<=y1+1;v+=step)g+=`<line class="gl" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" ${Math.abs(v)<1?'style="stroke:var(--mute)"':""}/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${short(v)}</text>`;
@@ -343,7 +355,8 @@ function line(){
 
 const NI=Object.fromEntries(Object.entries({analytics:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',ideas:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3Z"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',plan:'<path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-2.900-5.400 2.900 1.100-6L3.200 9.400l6.100-.8Z"/>',va30:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16m-11 5 2 2 4-4"/>',sources:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Zm0 13a3 3 0 0 1 3-3h11"/>'}).map(([k,p])=>[k,`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`]));
 function render(){
- $("nav").innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" title="${t}" ${S.view==k?'aria-current="page"':""}>${NI[k]}<span>${t}${k=="plan"&&plan.length?" ("+plan.length+")":""}</span></a>`).join("");
+ $("nav").innerHTML=[["Overview",["analytics"]],["Explore",["ideas","pay"]],["My work",["plan","va30"]],["Info",["sources"]]].map(([h,ks])=>`<h4>${h}</h4>`+ks.map(k=>{const t=VIEWS.find(v=>v[0]==k)[1];return `<a href="#${k}" ${mini?`data-tip="${t}"`:""} aria-label="${t}" ${S.view==k?'aria-current="page"':""}>${NI[k]}<span>${t}</span>${k=="plan"&&plan.length?`<em>${plan.length}</em>`:""}</a>`}).join("")).join("");
+ $("ptitle").textContent=VIEWS.find(v=>v[0]==S.view)[1];
  VIEWS.forEach(([k])=>$(k=="analytics"?"analytics":"v-"+k).hidden=S.view!=k);
  $("filterbox").hidden=!(S.view=="ideas"||S.view=="analytics");
  $("periods").innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");$("periods").value=S.p;
@@ -371,30 +384,39 @@ function render(){
   $("fit").innerHTML=F.length?F.map(o=>card(o,F[0].d*30)).join(""):"<p>Nothing fits that budget yet. Raise the amount or change what you have.</p>";
   const M=N.filter(o=>plan.includes(o.n));
   $("plansum").textContent=M.length?`${M.length} saved. Capital for all of them: ${peso(M.reduce((t,o)=>t+o.k,0))}. Start with one or two, not all at once.`:"Nothing saved yet. Use “Add to plan” on any idea.";
+  $("compare").innerHTML=M.length>1?`<table class="cmp"><tr><th>Compare</th>${M.map(o=>`<th>${o.n}</th>`).join("")}</tr>${[["Capital",o=>peso(o.k)],["Permits (estimate)",o=>peso(PERMIT_MID(o))],["Profit "+P[S.p][1],o=>peso(earn(o,S.p))],["Payback",o=>"~"+payback(o)+" days"],["Risk",o=>RISKNAME[RISK(o)]],["Pro",o=>o.pro],["Con",o=>o.con]].map(([t,f])=>`<tr><td>${t}</td>${M.map(o=>`<td>${f(o)}</td>`).join("")}</tr>`).join("")}</table>`:"";
   $("plan").innerHTML=M.map(o=>card(o,Math.max(...M.map(x=>earn(x,S.p))))).join("")}
 }
 let va30={};try{va30=JSON.parse(localStorage.getItem("kita-va30"))||{}}catch(e){}
 const vaCount=()=>$("vasum").textContent=`${Object.values(va30).filter(Boolean).length} of 30 days done. Capital needed: about ₱3,000.`;
 function va(){let d=0;$("vanote").textContent=VA30NOTE;$("va").innerHTML=VA30.map(([t,g,days])=>`<h2 style="font-size:19px">${t}</h2><p class="sub">Goal: ${g}</p><ol style="counter-reset:s ${d}">${days.map(([a,b])=>{d++;return `<li><label><input type="checkbox" id="va${d}" data-va="${d}" ${va30[d]?"checked":""}><span><b>Day ${d}.</b> ${a}<br><small>Done when: ${b}</small></span></label></li>`}).join("")}</ol>`).join("");vaCount()}
 document.addEventListener("change",e=>{const d=e.target.dataset.va;if(!d)return;va30[d]=e.target.checked;save("kita-va30",va30);vaCount()});
+let tab="overview";
 function detail(){
- const o=N[S.open],d=$("dlg");if(!o)return;const got=done[o.n]||[];
- d.innerHTML=`<button class="x" id="close">Close</button>${pic(o)}<div class="tag"><span>${o.c} · ${o.sub}</span></div><h2 style="margin:4px 0">${o.n}</h2><p class="sub">${o.p}</p>${starBtn(o)}
- <div class="pc"><div><b>Pro</b>${o.pro}</div><div><b>Con</b>${o.con}</div></div><p><b>My take:</b> ${o.take}</p>
- ${o.pay?`<div class="capbox"><span>Monthly pay, beginner to experienced (estimate)</span><b>${peso(o.pay[0]*1000)} – ${peso(o.pay[1]*1000)}</b></div>`:""}
- ${o.cycle?`<div class="capbox"><span>Time to harvest or first sale</span><b>${o.cycle}</b></div><p class="sub">Money arrives at harvest. The figures below are averages spread over time, so keep extra cash for the wait.</p>`:""}
- <h3 style="margin-top:14px">Capital needed: ${peso(o.k)}</h3><table><tr><th>${o.group?"Typical split for this group":"Item"}</th><th>Estimate</th></tr>${o.buy.map(([a,v])=>`<tr><td style="white-space:normal">${a}</td><td>${peso(v)}</td></tr>`).join("")}${o.k>o.buy.reduce((t,x)=>t+x[1],0)?`<tr><td>Cash reserve</td><td>${peso(o.k-o.buy.reduce((t,x)=>t+x[1],0))}</td></tr>`:""}</table>
- <h3>Estimated ${o.pay?"pay":"net profit"}</h3><div class="scroll"><table><tr><th>Period</th><th>Slow</th><th>Typical</th><th>Strong</th></tr>${P.map((p,i)=>`<tr class="${i==S.p?"on":""}"><td>${p[0]}</td><td>${peso(earn(o,i,"low"))}</td><td>${peso(earn(o,i,"mid"))}</td><td>${peso(earn(o,i,"high"))}</td></tr>`).join("")}</table></div>
- <h3>${o.pay?"Find openings":"Where to look next"}</h3><p>${LINKS(o).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</p>
- ${o.n=="General admin VA"?'<p><a href="#va30" id="go30">Open the detailed 30-day plan</a></p>':""}
- <h3>Step by step</h3><ol>${o.s.map((s,i)=>`<li><label><input type="checkbox" id="st${i}" data-s="${i}" ${got[i]?"checked":""}><span>${s}</span></label></li>`).join("")}</ol>`;
+ const o=N[S.open],d=$("dlg");if(!o)return;const got=done[o.n]||[],T=total(o),g=got.filter(Boolean).length,perm=PERMITS(o),mid=PERMIT_MID(o),bought=o.buy.reduce((t,x)=>t+x[1],0);
+ const tabs=[["overview","Overview"],["money","Money"],["steps",`Steps ${g}/${T}`],["risk","Risks"]];
+ const body={overview:`<p>${o.p}</p><div class="nums big"><div><small>Capital</small><b>${peso(o.k)}</b></div><div><small>Permits (estimate)</small><b>${peso(mid)}</b></div><div><small>Payback</small><b>~${payback(o)} days</b></div></div>
+  <div class="pc"><div><b>Pro</b>${o.pro}</div><div><b>Con</b>${o.con}</div></div><p><b>My take:</b> ${o.take}</p>${dots(o)}
+  ${o.pay?`<div class="capbox"><span>Monthly pay, beginner to experienced (estimate)</span><b>${peso(o.pay[0]*1000)} – ${peso(o.pay[1]*1000)}</b></div>`:""}
+  ${o.cycle?`<div class="capbox"><span>Time to harvest or first sale</span><b>${o.cycle}</b></div><p class="sub">Money arrives at harvest. Period figures are averages, so keep extra cash for the wait.</p>`:""}
+  <h3>${o.pay?"Find openings":"Where to look next"}</h3><p class="links">${LINKS(o).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</p>
+  ${o.n=="General admin VA"?'<p><a href="#va30" id="go30">Open the detailed 30-day plan</a></p>':""}`,
+ money:`<h3>Capital: ${peso(o.k)}</h3><table><tr><th>${o.group?"Typical split for this group":"Item"}</th><th>Estimate</th></tr>${o.buy.map(([a,v])=>`<tr><td class="wrapc">${a}</td><td>${peso(v)}</td></tr>`).join("")}${o.k>bought?`<tr><td>Cash reserve</td><td>${peso(o.k-bought)}</td></tr>`:""}</table>
+  <h3>Permits and registration</h3><table><tr><th>Requirement</th><th>Rough range</th></tr>${perm.map(([a,l,h])=>`<tr><td class="wrapc">${a}</td><td>${peso(l)} – ${peso(h)}</td></tr>`).join("")}<tr class="on"><td>Capital plus permits (middle estimate)</td><td>${peso(o.k+mid)}</td></tr></table><p class="sub">Fees differ by city and change. Confirm at your city hall, BIR and agencies.</p>
+  <h3>Estimated ${o.pay?"pay":"net profit"}</h3><div class="scroll"><table><tr><th>Period</th><th>Slow</th><th>Typical</th><th>Strong</th></tr>${P.map((p,i)=>`<tr class="${i==S.p?"on":""}"><td>${p[0]}</td><td>${peso(earn(o,i,"low"))}</td><td>${peso(earn(o,i,"mid"))}</td><td>${peso(earn(o,i,"high"))}</td></tr>`).join("")}</table></div><p class="sub">${S.start=="new"?"Includes a slow start: 35%, 60% and 85% of normal sales in months 1 to 3.":"Assumes steady sales from the first day."}</p>`,
+ steps:`<div class="prog big"><i style="width:${g/T*100}%"></i></div>${PHASES(o).map(([t,list])=>`<h3>${t}</h3><ul class="steps">${list.map(([i,x])=>`<li><label><input type="checkbox" id="st${i}" data-s="${i}" ${got[i]?"checked":""}><span>${x}</span></label></li>`).join("")}</ul>`).join("")}`,
+ risk:`${dots(o)}<p class="sub">The risk score is my own rating from capital size and type of work, not a measured statistic.</p><h3>What can go wrong</h3>${WRONGS(o).map(([a,b])=>`<div class="wrong"><b>${a}</b><span>${b}</span></div>`).join("")}`};
+ const y=d.querySelector(".sbody")?.scrollTop||0;
+ d.innerHTML=`<div class="shead">${pic(o)}<div><small>${o.c} · ${o.sub}</small><h2>${o.n}</h2>${starBtn(o)}</div><button class="x" id="close">Close</button></div><div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k==tab}">${t}</button>`).join("")}</div><div class="sbody">${body[tab]}</div>`;
+ d.querySelector(".sbody").scrollTop=y;
  if(!d.open)d.showModal();
 }
 const tip=$("tip");
 ["pointermove","pointerdown"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}));
 addEventListener("scroll",()=>tip.style.display="none",{passive:true});
 let rz,w=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(w!=innerWidth){w=innerWidth;render()}},150)});
-document.addEventListener("click",e=>{tip.style.display="none";const sl=e.target.closest("[data-band]");if(sl){band=+sl.dataset.band;capList(filtered());return}
+document.addEventListener("click",e=>{tip.style.display="none";const tb=e.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;$("dlg").querySelector(".sbody").scrollTop=0;detail();return}
+ const sl=e.target.closest("[data-band]");if(sl){band=+sl.dataset.band;capList(filtered());return}
  const t=e.target.closest("[data-star],[data-p],[data-c],[data-n]");
  if(e.target.id=="close"||e.target.id=="go30"){$("dlg").close();return}
  if(e.target.id=="more"){S.show+=24;render();return}
@@ -402,27 +424,29 @@ document.addEventListener("click",e=>{tip.style.display="none";const sl=e.target
  if(t.dataset.star!=null){const n=N[t.dataset.star].n;plan=plan.includes(n)?plan.filter(x=>x!=n):[...plan,n];save("kita-plan",plan);render();if($("dlg").open)detail()}
  else if(t.dataset.p!=null){S.p=+t.dataset.p;render()}
  else if(t.dataset.c!=null){S.cat=t.dataset.c;S.sub="";S.show=24;render()}
- else{S.open=+t.dataset.n;detail()}});
+ else{tab="overview";S.open=+t.dataset.n;detail()}});
 document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("li[data-band]")){e.preventDefault();band=+e.target.dataset.band;capList(filtered())}
  if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();S.open=+e.target.dataset.n;detail()}});
 $("dlg").addEventListener("close",()=>{S.open=null;render()});
-$("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done)});
+$("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done);detail()});
 $("periods").addEventListener("input",e=>{S.p=+e.target.value;render()});
 KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;if(k=="q"&&S.view!="ideas"&&S.view!="analytics"){S.view="ideas";location.hash="ideas"}render()}));
 const opts=N.map((o,i)=>`<option value="${i}">${o.n}</option>`).join("");
 [["a","a"],["bb","b"]].forEach(([id,k])=>{$(id).innerHTML=opts;$(id).addEventListener("input",e=>{S[k]=e.target.value;line()})});
 let mini=false;try{mini=JSON.parse(localStorage.getItem("kita-mini"))===true}catch(e){}
-function side(){document.querySelector(".app").classList.toggle("mini",mini);const t=$("tog");t.textContent=mini?"»":"«";t.setAttribute("aria-expanded",!mini);t.setAttribute("aria-label",mini?"Expand sidebar":"Collapse sidebar");t.title=t.getAttribute("aria-label")}
+function side(){document.querySelector(".app").classList.toggle("mini",mini);const t=$("tog");t.innerHTML=(mini?"»":"«")+"<span>Collapse</span>";t.setAttribute("aria-expanded",!mini);t.setAttribute("aria-label",mini?"Expand sidebar":"Collapse sidebar");}
 $("tog").addEventListener("click",()=>{mini=!mini;save("kita-mini",mini);side();render()});
 side();
 let look={};try{look=JSON.parse(localStorage.getItem("kita-look"))||{}}catch(e){}
 function paint(){const d=document.documentElement;d.dataset.accent=look.acc||"ocean";const m=look.mode||"system";if(m=="system")delete d.dataset.theme;else d.dataset.theme=m;
  document.querySelectorAll("[data-acc]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.acc==d.dataset.accent));document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode==m))}
 const ico=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-$("gear").innerHTML=ico('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>');
+$("gear").innerHTML=ico('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')+"<span>Appearance</span>";
 $("gear").addEventListener("click",()=>$("drawer").showModal());
 $("drawer").addEventListener("click",e=>{if(e.target==$("drawer")||e.target.id=="dclose")return $("drawer").close();const t=e.target.closest("button");if(!t)return;if(t.dataset.acc)look.acc=t.dataset.acc;if(t.dataset.mode)look.mode=t.dataset.mode;save("kita-look",look);paint()});
 paint();
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"){e.preventDefault();$("q").focus();$("q").select()}});
+$("q").placeholder="Search ideas (Ctrl+K)";
 const route=()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]==h))S.view=h};
 addEventListener("hashchange",()=>{route();render();scrollTo(0,0)});
 function start(saved){Object.assign(S,saved&&saved.S);route();
