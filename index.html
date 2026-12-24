@@ -207,9 +207,9 @@ let i=0;Object.entries(OLD).forEach(([c,a])=>a.forEach(r=>{const[n,k,d,p,s]=r,[p
 NEW.forEach(o=>{o.s=[o.first,...o.steps];let left=o.k;o.buy=o.split.map(([a,p],j)=>{const v=j==o.split.length-1?left:Math.round(o.k*p/1000)*10;left-=v;return[a,v]});o.group=true;N.push(o)});
 const CATS=[...new Set(N.map(o=>o.c))].sort((a,b)=>(b=="Virtual assistant")-(a=="Virtual assistant")||(b=="Freelance skills")-(a=="Freelance skills"));
 const P=[["1 day","per day"],["1 week","per week"],["15 days","per 15 days"],["30 days","per 30 days"],["Quarter","per quarter"],["6 months","per 6 months"],["1 year","per year"]];
-const VIEWS=[["ideas","Ideas"],["pay","Pay guide"],["analytics","Analytics"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
+const VIEWS=[["analytics","Analytics"],["ideas","Ideas"],["pay","Pay guide"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
 const KEYS=["q","sub","cap","pace","days","sort","have","money","want"];
-let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",days:"6",sort:"rec",open:null,show:24,view:"ideas",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
+let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
 try{done=JSON.parse(localStorage.getItem("kita-steps"))||{};plan=JSON.parse(localStorage.getItem("kita-plan"))||[]}catch(e){}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const $=i=>document.getElementById(i),peso=v=>"₱"+Math.round(v).toLocaleString("en-PH");
