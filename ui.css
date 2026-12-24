@@ -40,10 +40,8 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 .pie path{transition:opacity .15s}.pie svg:hover path{opacity:.55}.pie svg path:hover{opacity:1}
 @media (prefers-reduced-motion:no-preference){.grid .card{animation:rise .3s ease both}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
 @media (max-width:760px){.mini .sh .brand{font-size:18px}.mini .logo{margin-right:8px}}
-/* sliding category ticker, no scrollbars */
-#filterbox .cats{display:block;overflow:hidden;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-#filterbox .cats{container-type:inline-size}.belt{display:flex;width:max-content;animation:slide linear infinite alternate}.run{display:flex;gap:6px;padding-right:6px}
-@keyframes slide{0%,4%{transform:translateX(0)}96%,100%{transform:translateX(min(0px,100cqw - 100%))}}
-#cats:hover .belt,#cats:active .belt,#cats:has(:focus-visible) .belt{animation-play-state:paused}
+/* sliding category row, no scrollbars */
+#filterbox .cats{display:flex;overflow-x:auto;flex:1;min-width:0;margin:0;padding:2px 0;scrollbar-width:none}#filterbox .cats::-webkit-scrollbar{display:none}
+.run{display:flex;gap:6px;width:max-content}
+.catrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}#play{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:11px}
 #filterbox .filters,.side .nav,.side{scrollbar-width:none}#filterbox .filters::-webkit-scrollbar,.side .nav::-webkit-scrollbar,.side::-webkit-scrollbar{display:none}
-@media (prefers-reduced-motion:reduce){#filterbox .cats{-webkit-mask-image:none;mask-image:none}.belt{animation:none;width:auto}.run{flex-wrap:wrap}.run[aria-hidden]{display:none}}
