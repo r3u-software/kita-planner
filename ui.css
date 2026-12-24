@@ -45,3 +45,6 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 .run{display:flex;gap:6px;width:max-content}
 .catrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}#play{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:11px}
 #filterbox .filters,.side .nav,.side{scrollbar-width:none}#filterbox .filters::-webkit-scrollbar,.side .nav::-webkit-scrollbar,.side::-webkit-scrollbar{display:none}
+/* numbers table: open at first view, kept to a readable height */
+#numbers #atable{max-height:460px;overflow:auto}#numbers #atable th{position:sticky;top:0;background:var(--card-solid,#fff);z-index:1}
+:root[data-theme=dark] #numbers #atable th{background:#141b2d}#numbers summary{cursor:pointer;font-weight:600;padding:8px 0}
