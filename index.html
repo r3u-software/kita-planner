@@ -164,7 +164,7 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
-<link rel="stylesheet" href="ui.css?v=21">
+<link rel="stylesheet" href="ui.css?v=23">
 </head>
 <body>
 <div class="app">
@@ -221,8 +221,9 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <div class="panel wide"><h3>Compare two niches over one year</h3><p>Running total of profit after taking out the starting capital. Below zero means not yet paid back. Choose “New business” in the filters to include a slow first 3 months.</p>
 <div class="pair"><label><span class="key"></span><select id="a" aria-label="First niche"></select></label><label><span class="key b"></span><select id="bb" aria-label="Second niche"></select></label></div><div id="c-line"></div></div>
 </div>
-<details open id="numbers"><summary>View the numbers as a table (click to hide or show)</summary><div class="scroll" id="atable"></div></details>
+
 </section>
+<section id="v-table"><div id="numbers"><div id="atable"></div></div></section>
 <section id="v-plan">
 <h2>Find your fit</h2><p class="sub">Answer three things and get eight ideas to look at. Star the ones you like.</p>
 <div class="form">
@@ -258,7 +259,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js?v=21"></script><script src="new.js?v=21"></script><script src="more.js?v=21"></script><script src="ideas.js?v=21"></script><script src="pc.js?v=21"></script><script src="plan.js?v=21"></script><script src="art.js?v=21"></script><script src="extra.js?v=21"></script>
+<script src="old.js?v=23"></script><script src="new.js?v=23"></script><script src="more.js?v=23"></script><script src="ideas.js?v=23"></script><script src="pc.js?v=23"></script><script src="plan.js?v=23"></script><script src="sheet.js?v=23"></script><script src="art.js?v=23"></script><script src="extra.js?v=23"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
@@ -266,7 +267,7 @@ let i=0;Object.entries(OLD).forEach(([c,a])=>a.forEach(r=>{const[n,k,d,p,s]=r,[p
 NEW.forEach(o=>{o.s=[o.first,...o.steps];let left=o.k;o.buy=o.split.map(([a,p],j)=>{const v=j==o.split.length-1?left:Math.round(o.k*p/1000)*10;left-=v;return[a,v]});o.group=true;N.push(o)});
 const CATS=[...new Set(N.map(o=>o.c))].sort((a,b)=>(b=="Virtual assistant")-(a=="Virtual assistant")||(b=="Freelance skills")-(a=="Freelance skills"));
 const P=[["1 day","per day"],["1 week","per week"],["15 days","per 15 days"],["30 days","per 30 days"],["Quarter","per quarter"],["6 months","per 6 months"],["1 year","per year"]];
-const VIEWS=[["analytics","Analytics"],["ideas","Ideas"],["pay","Pay guide"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
+const VIEWS=[["analytics","Analytics"],["table","Table"],["ideas","Ideas"],["pay","Pay guide"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
 const KEYS=["q","sub","cap","pace","start","days","sort","have","money","want"];
 let S={p:6,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",start:"new",days:"6",sort:"rec",open:null,show:24,view:"analytics",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
 try{done=JSON.parse(localStorage.getItem("kita-steps"))||{};plan=JSON.parse(localStorage.getItem("kita-plan"))||[]}catch(e){}
@@ -341,7 +342,7 @@ function analytics(L){
  $("c-dot").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of starting capital against profit">${g}<text x="${(W+l)/2}" y="${H-4}" text-anchor="middle">Starting capital (each step is 10×)</text>${L.map(o=>`<circle class="dot" cx="${X(o.k)}" cy="${Y(E(o))}" r="6" data-n="${idx(o)}" data-tip="${esc(row(o,0,0).tip)}"/>`).join("")}</svg>`;
  line();
  const groups=[...new Set(L.map(o=>o.c))].map(c=>{const g=best.filter(o=>o.c==c);return{c,n:g.length,k:g.map(o=>o.k).sort((x,y)=>x-y)[g.length>>1],v:g.reduce((t,o)=>t+E(o),0)/g.length,top:g[0]}}).sort((a,b)=>b.v-a.v);
- $("atable").innerHTML=`<h4>By category (${groups.length})</h4><table><tr><th>Category</th><th>Ideas</th><th>Middle capital</th><th>Average profit ${per}</th><th>Top earner</th></tr>${groups.map(g=>`<tr><td>${g.c}</td><td>${g.n}</td><td>${peso(g.k)}</td><td>${peso(round(g.v))}</td><td>${g.top.n}</td></tr>`).join("")}</table><h4>Every niche (${L.length}), highest profit first</h4><table><tr><th>Niche</th><th>Category</th><th>Capital</th><th>Profit ${per}</th><th>Payback (working days)</th></tr>${best.map(o=>`<tr><td>${o.n}</td><td>${o.c}</td><td>${peso(o.k)}</td><td>${peso(E(o))}</td><td>${payback(o)}</td></tr>`).join("")}</table>`;
+ sheet({L,groups,per,E,payback,round,idx});
 }
 function line(){
  const A=[N[+S.a],N[+S.b]],W=Math.max(320,$("c-line").clientWidth),H=280,l=58,r=64,t=12,b=28;
@@ -357,7 +358,7 @@ function line(){
  $("c-line").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running profit of two niches over 12 months">${g}</svg>`;
 }
 
-const NI=Object.fromEntries(Object.entries({analytics:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',ideas:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3Z"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',plan:'<path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-2.900-5.400 2.900 1.100-6L3.200 9.400l6.100-.8Z"/>',va30:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16m-11 5 2 2 4-4"/>',sources:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Zm0 13a3 3 0 0 1 3-3h11"/>'}).map(([k,p])=>[k,`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`]));
+const NI=Object.fromEntries(Object.entries({table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',analytics:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',ideas:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3Z"/>',pay:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',plan:'<path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-2.900-5.400 2.900 1.100-6L3.200 9.400l6.100-.8Z"/>',va30:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16m-11 5 2 2 4-4"/>',sources:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Zm0 13a3 3 0 0 1 3-3h11"/>'}).map(([k,p])=>[k,`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`]));
 /* category ticker: built once so the slide does not restart on every click; one set only, gliding to the end and back */
 function ticker(){const box=$("cats");if(!box.firstChild){const set=copy=>`<div class="run" ${copy?'aria-hidden="true"':""}>${["",...CATS].map(c=>`<button type="button" class="chip" data-c="${c}" ${copy?'tabindex="-1"':""}>${c||"All"} (${c?N.filter(o=>o.c==c).length:N.length})</button>`).join("")}</div>`;box.innerHTML=set();glide(box)}
  box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==S.cat))}
@@ -371,11 +372,12 @@ function glide(box){let x=0,last=0,hold=false;
   else{x+=dt*.035;let w=run.firstElementChild.offsetWidth+6;while(x>=w){run.append(run.firstElementChild);x-=w;w=run.firstElementChild.offsetWidth+6}box.scrollLeft=x}
   requestAnimationFrame(step)};requestAnimationFrame(step)}
 function render(){
- $("nav").innerHTML=[["Overview",["analytics"]],["Explore",["ideas","pay"]],["My work",["plan","va30"]],["Info",["sources"]]].map(([h,ks])=>`<h4>${h}</h4>`+ks.map(k=>{const t=VIEWS.find(v=>v[0]==k)[1];return `<a href="#${k}" ${mini?`data-tip="${t}"`:""} aria-label="${t}" ${S.view==k?'aria-current="page"':""}>${NI[k]}<span>${t}</span>${k=="plan"&&plan.length?`<em>${plan.length}</em>`:""}</a>`}).join("")).join("");
+ $("nav").innerHTML=[["Overview",["analytics","table"]],["Explore",["ideas","pay"]],["My work",["plan","va30"]],["Info",["sources"]]].map(([h,ks])=>`<h4>${h}</h4>`+ks.map(k=>{const t=VIEWS.find(v=>v[0]==k)[1];return `<a href="#${k}" ${mini?`data-tip="${t}"`:""} aria-label="${t}" ${S.view==k?'aria-current="page"':""}>${NI[k]}<span>${t}</span>${k=="plan"&&plan.length?`<em>${plan.length}</em>`:""}</a>`}).join("")).join("");
  $("ptitle").textContent=VIEWS.find(v=>v[0]==S.view)[1];
  const per=$("periods").closest("label"),home=S.view=="plan"?document.querySelector(".top"):document.querySelector("#filterbox .filters");if(per.parentNode!=home)home.prepend(per);if(S.view=="plan")home.insertBefore(per,$("stats"));
  VIEWS.forEach(([k])=>$(k=="analytics"?"analytics":"v-"+k).hidden=S.view!=k);
- $("filterbox").hidden=!(S.view=="ideas"||S.view=="analytics");
+ $("filterbox").hidden=!["ideas","analytics","table"].includes(S.view);
+ document.body.dataset.view=S.view;
  $("periods").innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");$("periods").value=S.p;
  ticker();
  const subs=[...new Set(N.filter(o=>!S.cat||o.c==S.cat).map(o=>o.sub))];
@@ -390,7 +392,7 @@ function render(){
   $("grid").innerHTML=L.length?L.slice(0,S.show).map(o=>card(o,max)).join(""):"<p>Nothing matches. Clear the search, choose All, or raise the capital limit.</p>";
   $("more").hidden=L.length<=S.show;
  }
- if(S.view=="analytics")analytics(L);
+ if(S.view=="analytics"||S.view=="table")analytics(L);
  if(S.view=="va30")va();
  if(S.view=="pay"){const R=N.filter(o=>o.pay),m=Math.max(...R.map(o=>o.pay[1]));let last="";
   $("pay").innerHTML=R.map(o=>{const h=o.sub!=last?`<h2 style="font-size:19px">${o.c}: ${o.sub}</h2><p class="sub">${o.take}</p>`:"";last=o.sub;return h+`<button class="range" data-n="${N.indexOf(o)}"><span>${o.n}</span><span class="t"><i style="left:${o.pay[0]/m*100}%;width:${(o.pay[1]-o.pay[0])/m*100}%"></i></span><em>₱${o.pay[0]}k–${o.pay[1]}k</em></button>`}).join("")}
@@ -447,7 +449,7 @@ document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.targe
 $("dlg").addEventListener("close",()=>{S.open=null;render()});
 $("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done);detail()});
 $("periods").addEventListener("input",e=>{S.p=+e.target.value;render()});
-KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;if(k=="q"&&S.view!="ideas"&&S.view!="analytics"){S.view="ideas";location.hash="ideas"}render()}));
+KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;if(k=="q"&&!["ideas","analytics","table"].includes(S.view)){S.view="ideas";location.hash="ideas"}render()}));
 const opts=N.map((o,i)=>`<option value="${i}">${o.n}</option>`).join("");
 [["a","a"],["bb","b"]].forEach(([id,k])=>{$(id).innerHTML=opts;$(id).addEventListener("input",e=>{S[k]=e.target.value;line()})});
 let mini=false;try{mini=JSON.parse(localStorage.getItem("kita-mini"))===true}catch(e){}

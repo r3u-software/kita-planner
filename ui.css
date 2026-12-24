@@ -45,9 +45,6 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 .run{display:flex;gap:6px;width:max-content}
 .catrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 #filterbox .filters,.side .nav,.side{scrollbar-width:none}#filterbox .filters::-webkit-scrollbar,.side .nav::-webkit-scrollbar,.side::-webkit-scrollbar{display:none}
-/* numbers table: open at first view, kept to a readable height */
-#numbers #atable{max-height:460px;overflow:auto}#numbers #atable th{position:sticky;top:0;background:var(--card-solid,#fff);z-index:1}
-:root[data-theme=dark] #numbers #atable th{background:#141b2d}#numbers summary{cursor:pointer;font-weight:600;padding:8px 0}
 #filterbox .filters .per{flex:none;margin:0;white-space:nowrap}
 @media (max-width:760px){#filterbox .filters .per{font-size:12px}}
 #filterbox .filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;overflow:visible}
@@ -58,7 +55,6 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 #filterbox .filters select{flex:1 1 104px;width:auto;min-width:0;font-size:10.5px;padding:4px 6px;height:auto;min-height:0;border-radius:8px}
 #filterbox .filters .per{font-size:10.5px;gap:5px;flex:1.3 1 150px}#filterbox .filters .per select{flex:1}
 @media (max-width:760px){#filterbox .filters select{flex:1 1 40%}#filterbox .filters .per{flex:1 1 100%}}
-#numbers #atable{max-height:640px}#numbers #atable h4{margin:12px 10px 6px;font:700 14px var(--d,inherit)}
 /* search box 20% narrower, same height */
 .top #q{max-width:336px}
 @media (max-width:760px){.top #q{max-width:80%}}
@@ -67,3 +63,32 @@ ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.steps label{
 .trio .panel{display:flex;flex-direction:column;min-width:0}
 .trio #c-cat,.trio #c-top,.trio #c-roi{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .trio .hb{grid-template-columns:minmax(0,52%) 1fr auto;gap:6px;font-size:12px}
+
+/* spreadsheet view */
+#numbers{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 24px rgba(15,23,60,.08);overflow:hidden}
+#numbers summary{cursor:pointer;font-weight:700;padding:12px 14px}
+footer{margin-top:24px;border-top:1px solid var(--line)}
+.xbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+.xtabs{display:flex;gap:4px}.xbar button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.xtabs button[aria-pressed=true],.xbar .xcsv{background:#107c41;border-color:#107c41;color:#fff;font-weight:700}
+.xgrid{max-height:520px;overflow:auto;border-top:2px solid #107c41}
+.xl{--hd:color-mix(in srgb,var(--ink) 8%,var(--bg));width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+.xl th,.xl td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 9px;text-align:left;white-space:nowrap;background:var(--bg);color:var(--ink)}
+.xl .num{text-align:right}
+.xl thead th{position:sticky;top:0;z-index:2;background:var(--hd);height:22px;box-sizing:border-box}
+.xl .letters th{text-align:center;font:600 11px/1 var(--d,inherit);color:var(--mute)}
+.xl .heads th{top:22px;font-weight:700;padding:0}.xl .heads th:first-child{text-align:center}
+.xl .heads button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 9px;cursor:pointer}.xl .heads button:focus-visible{outline:2px solid #107c41}.xl .heads i{font-style:normal;font-size:9px;color:var(--mute)}
+.xl tbody th,.xl thead th:first-child{position:sticky;left:0;width:36px;min-width:36px;text-align:center;background:var(--hd);color:var(--mute);font-weight:500;z-index:1}
+.xl thead th:first-child{z-index:3}
+.xl tbody tr:nth-child(even) td{background:color-mix(in srgb,#107c41 6%,var(--bg))}
+.xl tbody tr{cursor:pointer}.xl tbody tr:hover td,.xl tbody tr:focus td{background:color-mix(in srgb,#107c41 18%,var(--bg))}
+.xfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:6px 12px;font-size:11.5px;color:var(--mute);background:var(--soft)}
+/* the spreadsheet has its own page */
+body[data-view=table] footer{display:none}
+#v-table #numbers{margin:4px 0 20px}#v-table .xbar{border-top:0}
+#v-table .xgrid{max-height:max(360px,calc(100vh - 290px))}
+.xl tbody tr:nth-child(odd) td{background:var(--bg)}
+.xl tbody tr:nth-child(even) td{background:color-mix(in srgb,#107c41 16%,var(--bg))}
+.xl tbody tr:hover td,.xl tbody tr:focus td{background:color-mix(in srgb,#107c41 30%,var(--bg))}
+#v-table .xl{margin:0}
