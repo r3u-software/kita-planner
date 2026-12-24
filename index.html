@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An idea library of business, farming, virtual assistant and freelance niches in the Philippines with estimated peso capital and earnings, pros and cons, and step checklists. Search by category and subcategory, compare VA and freelancer pay, view charts, find a fit and save a personal plan.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* layout: headline + period rail (sticky) > picks > filtered card grid > detail drawer with earnings ladder */
+/* see layout note at end of style */
 :root{--bg:#f2f6f4;--card:#ffffff;--ink:#10231f;--mute:#546863;--line:#d5e0dc;--teal:#0b6b5a;--s1:#2a78d6;--s2:#eb6834;--mango:#f4b400;--chili:#c2412d;--soft:#e3efea;--onteal:#ffffff;
 --d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Public Sans',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1614;--card:#132220;--ink:#e6f1ed;--mute:#98ada7;--line:#264039;--teal:#4cc7a9;--s1:#3987e5;--s2:#d95926;--mango:#f6c23a;--chili:#f07a66;--soft:#1a302b;--onteal:#06201a;color-scheme:dark}}
@@ -96,18 +96,37 @@ main{min-height:60vh;padding-bottom:10px}
 .range .t{position:relative;height:10px;background:var(--soft);border-radius:9px}.range .t i{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:9px}.range em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .form{display:flex;flex-wrap:wrap;gap:10px}.form label{display:grid;gap:3px;font-size:13px;color:var(--mute);flex:1 1 190px}.form select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 a{color:var(--teal)}
+
+/* layout: left sidebar (sections, filters, categories) + slim top bar (periods, totals) + full-width results */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 12px}
+.brand{font:800 22px var(--d);margin-bottom:10px}.brand span{color:var(--teal)}
+.side .nav{flex-direction:column;overflow:visible;gap:2px}.side .nav a{border:0;border-radius:8px;padding:7px 10px}.side .nav a[aria-current]{background:var(--teal);color:var(--onteal)}
+.side .filters{flex-direction:column;margin:8px 0;padding-top:10px;border-top:1px solid var(--line);gap:6px}.side .filters input,.side .filters select{flex:none;width:100%;padding:6px 8px;background:var(--bg)}
+.side .cats{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;border-top:1px solid var(--line);padding-top:8px}.side .chip{border:0;border-radius:8px;text-align:left;background:none;padding:5px 10px}.side .chip[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:700}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:6px 20px;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
+.top .seg{min-width:0;max-width:100%}
+.top .stats{margin:0;gap:4px 18px;flex-wrap:wrap}.top .stats span{display:flex;gap:5px;align-items:baseline}.top .stats b{display:inline;font-size:18px;color:var(--teal)}.top .stats small{color:var(--mute)}
+main{padding:0 16px 10px}main h2{margin:14px 0 4px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.card{padding:11px 12px;gap:5px;font-size:13px}.card h3{font-size:16px}.card .bar{display:none}.card .money{font-size:19px}.card .capbox{padding:4px 8px}.card .capbox b{font-size:15px}
+.charts{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.menu{display:none}
+@media (max-width:760px){.app{display:block}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.side .nav{flex-direction:row;overflow-x:auto}.side .cats{flex-direction:row;overflow-x:auto;border:0}.side .chip{flex:none;border:1px solid var(--line)}.side .filters{flex-direction:row}.side .filters input{flex:1 1 100%}.side .filters select{width:auto;flex:1 1 140px}.top .stats{display:none}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sh .brand{margin:0}
+#tog{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:34px;height:34px;flex:none;font-size:18px}
+.app.mini{grid-template-columns:60px minmax(0,1fr)}.mini .side{padding:14px 8px}.mini .brand,.mini .side #filterbox,.mini .side .cats{display:none}.mini .sh{justify-content:center}
+.mini .side .nav a{text-align:center;padding:8px 0;font-size:0}.mini .side .nav a::first-letter{font-size:16px}.mini .side .nav a{display:block}
+@media (max-width:760px){.app.mini{display:block}.sh{margin-bottom:6px}.mini .brand{display:block}.mini .sh{justify-content:space-between}.mini .side .nav{display:none}}
+.pic{display:grid;place-items:center;height:76px;border-radius:9px;background:var(--soft);flex:none}.pic img{width:52px;height:52px}dialog .pic{height:110px;margin-bottom:10px;clear:both}dialog .pic img{width:84px;height:84px}
 </style>
 </head>
 <body>
-<div class="hero"><header class="wrap">
-<h1>Find your next <span>kita</span>, in pesos</h1>
-<p>Businesses, farming, virtual assistant roles and freelance skills, each with capital, earnings, pros, cons and steps you can tick off.</p>
-<div class="stats" id="stats"></div>
-</header></div>
-<div class="rail"><div class="wrap"><nav class="nav" id="nav"></nav><div class="seg" id="periods" role="group" aria-label="Earnings period"></div></div></div>
-<main class="wrap">
+<div class="app">
+<aside class="side">
+<div class="sh"><div class="brand">Kita <span>Planner</span></div><button id="tog" type="button" aria-label="Collapse sidebar" aria-expanded="true">«</button></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
 <div id="filterbox">
-<div class="cats" id="cats"></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches">
 <select id="sub" aria-label="Subcategory"></select>
@@ -115,7 +134,12 @@ a{color:var(--teal)}
 <select id="pace" aria-label="Sales pace"><option value="low">Slow sales</option><option value="mid">Typical sales</option><option value="high">Strong sales</option></select>
 <select id="days" aria-label="Working days per week"><option value="2">2 days a week</option><option value="5">5 days a week</option><option value="6">6 days a week</option><option value="7">7 days a week</option></select>
 <select id="sort" aria-label="Sort"><option value="rec">Sort: grouped</option><option value="earn">Highest earnings</option><option value="cap">Lowest capital</option><option value="fast">Fastest payback</option></select>
-</div></div>
+</div>
+<div class="cats" id="cats" role="group" aria-label="Category"></div></div>
+</aside>
+<div class="content">
+<div class="top"><div class="seg" id="periods" role="group" aria-label="Earnings period"></div><div class="stats" id="stats"></div></div>
+<main>
 <section id="v-ideas">
 <h2 id="count"></h2><p class="sub" id="take"></p>
 <div class="grid" id="grid"></div><button class="more" id="more">Show more ideas</button>
@@ -170,11 +194,12 @@ a{color:var(--teal)}
 <li><a href="https://hiretalent.ph/salary-guide-for-hiring-filipino-virtual-assistants/">HireTalent.ph: salary guide (in US dollars)</a></li>
 </ul>
 <p>The job, supplier and agency links inside each idea open a search or an official home page. They do not promise that an opening exists today, and they were not individually tested.</p></section>
-<footer>All capital and earnings figures are planning estimates, before taxes and permit fees. They are not guaranteed, and apart from the general pay sources linked under Pay guide they are my own assumptions, not surveyed data. Farm income arrives at harvest, so daily and weekly figures there are averages only. Your plan and ticks are saved in this browser only.</footer>
+<footer>All capital and earnings figures are planning estimates, before taxes and permit fees. They are not guaranteed, and apart from the general pay sources linked under Pay guide they are my own assumptions, not surveyed data. Farm income arrives at harvest, so daily and weekly figures there are averages only. Your plan and ticks are saved in this browser only. Illustrations: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0.</footer>
 </main>
+</div></div>
 <div id="tip"></div>
 <dialog id="dlg"></dialog>
-<script src="old.js"></script><script src="new.js"></script><script src="pc.js"></script><script src="plan.js"></script>
+<script src="old.js"></script><script src="new.js"></script><script src="pc.js"></script><script src="plan.js"></script><script src="art.js"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
@@ -194,7 +219,8 @@ const daily=(o,pace=S.pace)=>o.d*{low:.5,mid:1,high:1.6}[pace];
 const earn=(o,i,pace)=>round(daily(o,pace)*wd(i));
 const payback=o=>Math.ceil(o.k/daily(o));
 const starBtn=o=>`<button class="star" data-star="${N.indexOf(o)}" aria-pressed="${plan.includes(o.n)}">${plan.includes(o.n)?"★ In my plan":"☆ Add to plan"}</button>`;
-function card(o,max){const v=earn(o,S.p),g=(done[o.n]||[]).filter(Boolean).length;return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}"><div class="tag"><span>${o.c}${o.group?" · "+o.sub:""}</span></div><h3>${o.n}</h3><div>${o.p}</div><div class="capbox"><span>Capital needed</span><b>${peso(o.k)}</b></div><div><div class="money">${peso(v)}</div><div class="tag">${o.pay?"pay":"profit"} ${P[S.p][1]}</div></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,v/(max||v)*100))}%"></i></div><div class="tag"><span>Pro: ${o.pro}</span></div><div class="tag"><span>Con: ${o.con}</span></div><div class="meta">${starBtn(o)}<span>${g?g+" of "+o.s.length+" steps done":o.cycle?"Harvest: "+o.cycle:"Payback ~"+payback(o)+" working days"}</span></div></div>`}
+const pic=o=>`<div class="pic"><img src="data:image/svg+xml,${encodeURIComponent(ART[PIC[o.n]]||"")}" alt="" loading="lazy" width="52" height="52"></div>`;
+function card(o,max){const v=earn(o,S.p),g=(done[o.n]||[]).filter(Boolean).length;return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}">${pic(o)}<div class="tag"><span>${o.c}${o.group?" · "+o.sub:""}</span></div><h3>${o.n}</h3><div>${o.p}</div><div class="capbox"><span>Capital needed</span><b>${peso(o.k)}</b></div><div><div class="money">${peso(v)}</div><div class="tag">${o.pay?"pay":"profit"} ${P[S.p][1]}</div></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,v/(max||v)*100))}%"></i></div><div class="tag"><span>Pro: ${o.pro}</span></div><div class="tag"><span>Con: ${o.con}</span></div><div class="meta">${starBtn(o)}<span>${g?g+" of "+o.s.length+" steps done":o.cycle?"Harvest: "+o.cycle:"Payback ~"+payback(o)+" working days"}</span></div></div>`}
 function filtered(){const q=S.q.toLowerCase();return N.filter(o=>(!S.cat||o.c==S.cat)&&(!S.sub||o.sub==S.sub)&&o.k<=+S.cap&&(o.n+" "+o.p+" "+o.c+" "+o.sub).toLowerCase().includes(q))}
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 const short=v=>{const n=Math.abs(v),t=n>=1e6?+(n/1e6).toFixed(1)+"M":n>=1e3?+(n/1e3).toFixed(1)+"k":Math.round(n);return (v<0?"-":"")+"₱"+t};
@@ -240,7 +266,7 @@ function line(){
 }
 
 function render(){
- $("nav").innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" ${S.view==k?'aria-current="page"':""}>${t}${k=="plan"&&plan.length?" ("+plan.length+")":""}</a>`).join("");
+ $("nav").innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" title="${t}" ${S.view==k?'aria-current="page"':""}>${t}${k=="plan"&&plan.length?" ("+plan.length+")":""}</a>`).join("");
  VIEWS.forEach(([k])=>$(k=="analytics"?"analytics":"v-"+k).hidden=S.view!=k);
  $("filterbox").hidden=!(S.view=="ideas"||S.view=="analytics");
  $("periods").innerHTML=P.map((p,i)=>`<button data-p="${i}" aria-pressed="${i==S.p}">${p[0]}</button>`).join("");
@@ -276,7 +302,7 @@ function va(){let d=0;$("vanote").textContent=VA30NOTE;$("va").innerHTML=VA30.ma
 document.addEventListener("change",e=>{const d=e.target.dataset.va;if(!d)return;va30[d]=e.target.checked;save("kita-va30",va30);vaCount()});
 function detail(){
  const o=N[S.open],d=$("dlg");if(!o)return;const got=done[o.n]||[];
- d.innerHTML=`<button class="x" id="close">Close</button><div class="tag"><span>${o.c} · ${o.sub}</span></div><h2 style="margin:4px 0">${o.n}</h2><p class="sub">${o.p}</p>${starBtn(o)}
+ d.innerHTML=`<button class="x" id="close">Close</button>${pic(o)}<div class="tag"><span>${o.c} · ${o.sub}</span></div><h2 style="margin:4px 0">${o.n}</h2><p class="sub">${o.p}</p>${starBtn(o)}
  <div class="pc"><div><b>Pro</b>${o.pro}</div><div><b>Con</b>${o.con}</div></div><p><b>My take:</b> ${o.take}</p>
  ${o.pay?`<div class="capbox"><span>Monthly pay, beginner to experienced (estimate)</span><b>${peso(o.pay[0]*1000)} – ${peso(o.pay[1]*1000)}</b></div>`:""}
  ${o.cycle?`<div class="capbox"><span>Time to harvest or first sale</span><b>${o.cycle}</b></div><p class="sub">Money arrives at harvest. The figures below are averages spread over time, so keep extra cash for the wait.</p>`:""}
@@ -305,6 +331,10 @@ $("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const 
 KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;render()}));
 const opts=N.map((o,i)=>`<option value="${i}">${o.n}</option>`).join("");
 [["a","a"],["bb","b"]].forEach(([id,k])=>{$(id).innerHTML=opts;$(id).addEventListener("input",e=>{S[k]=e.target.value;line()})});
+let mini=false;try{mini=JSON.parse(localStorage.getItem("kita-mini"))===true}catch(e){}
+function side(){document.querySelector(".app").classList.toggle("mini",mini);const t=$("tog");t.textContent=mini?"»":"«";t.setAttribute("aria-expanded",!mini);t.setAttribute("aria-label",mini?"Expand sidebar":"Collapse sidebar");t.title=t.getAttribute("aria-label")}
+$("tog").addEventListener("click",()=>{mini=!mini;save("kita-mini",mini);side();render()});
+side();
 const route=()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]==h))S.view=h};
 addEventListener("hashchange",()=>{route();render();scrollTo(0,0)});
 function start(saved){Object.assign(S,saved&&saved.S);route();
