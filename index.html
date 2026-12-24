@@ -159,6 +159,10 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .modes button,.themes button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px}.themes button{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px}.themes i{width:22px;height:22px;border-radius:50%;flex:none}
 .modes button[aria-pressed="true"],.themes button[aria-pressed="true"]{border:2px solid var(--teal);font-weight:700}
+.capsplit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px;align-items:start}.capsplit svg{width:240px}
+.capsplit h3{font-size:15px;margin-bottom:6px}#c-cap{max-height:300px;overflow-y:auto}
+.cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
+li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
 </head>
 <body>
@@ -196,14 +200,14 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 <div class="tiles" id="tiles"></div>
 <div class="charts">
 <div class="panel"><h3>Ideas by category</h3><p>Share of the ideas shown.</p><div id="p-cat"></div></div>
-<div class="panel"><h3>Ideas by starting capital</h3><p>How many are cheap or costly to start.</p><div id="p-cap"></div></div>
 <div class="panel"><h3>Where the work happens</h3><p>Online, food, farming or other work on the ground.</p><div id="p-type"></div></div>
 <div class="panel"><h3>How fast capital comes back</h3><p>Working days needed to earn back the starting money, at your sales pace.</p><div id="p-pay"></div></div>
 <div class="panel wide"><h3>Diagram: from idea to income</h3><p>Follow the arrows. Go back a step when the answer is no.</p><div class="dia">
 <div><b>Pick 1 or 2 ideas</b>Match your skill, space and money</div><i></i><div><b>Ask 10 buyers</b>Or read 10 job posts</div><i></i><div class="q"><b>Will they pay?</b>No: pick another idea<br>Yes: continue</div><i></i><div><b>Start small</b>Record every peso</div><i></i><div class="q"><b>Profit after 30 days?</b>No: change price or product<br>Yes: continue</div><i></i><div><b>Register and grow</b>Permits, then reinvest</div></div></div>
 <div class="panel"><h3>Average profit by category</h3><p>Which type of business earns more.</p><div id="c-cat"></div></div>
 <div class="panel"><h3>Top 10 earners</h3><p>Click a bar to open its plan.</p><div id="c-top"></div></div>
-<div class="panel wide"><h3>Capital needed for each niche</h3><p>Lowest first. Scroll to see all, and click one to see what the money buys.</p><div id="c-cap" style="max-height:420px;overflow-y:auto"></div></div>
+<div class="panel wide"><h3>Capital needed for each niche</h3><p>Tap a slice or a range to list its niches and their capital.</p><div class="capsplit"><div id="p-cap"></div><div><h3 id="bandt"></h3><div id="c-cap"></div></div></div></div>
+
 <div class="panel wide"><h3>Capital compared with profit</h3><p>Each dot is a niche. Higher and further left means more profit for less money. Hover or tap a dot.</p><div id="c-dot"></div></div>
 <div class="panel"><h3>Best return on capital</h3><p>Profit in 30 days for every ₱1 of starting capital. Skills, time and demand still matter.</p><div id="c-roi"></div></div>
 <div class="panel"><h3>How much capital you need</h3><p>Number of niches in each starting range.</p><div id="c-range"></div></div>
@@ -275,18 +279,26 @@ const short=v=>{const n=Math.abs(v),t=n>=1e6?+(n/1e6).toFixed(1)+"M":n>=1e3?+(n/
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const bars=(rows)=>{const m=Math.max(...rows.map(r=>r.v),1e-9);return rows.map(r=>{const t=r.n!=null?"button":"div";return `<${t} class="hb" ${r.n!=null?`data-n="${r.n}"`:""} data-tip="${esc(r.tip)}"><span>${r.l}</span><span><i style="width:${r.v/m*100}%"></i></span><em>${r.t}</em></${t}>`}).join("")};
 const nice=m=>{const p=10**Math.floor(Math.log10(m/4));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x*4>=m)};
+const BANDS=[["Up to ₱5,000",0,5000],["₱5,001–10,000",5000,1e4],["₱10,001–30,000",1e4,3e4],["₱30,001–100,000",3e4,1e5],["Over ₱100,000",1e5,1e12]],BL=BANDS.map(x=>x[0]);let band=0;
+const inBand=(L,i)=>L.filter(o=>o.k>BANDS[i][1]&&o.k<=BANDS[i][2]).sort((a,b)=>a.k-b.k);
+function capList(L){
+ if(!inBand(L,band).length)band=Math.max(0,BANDS.findIndex((x,i)=>inBand(L,i).length));
+ pie("p-cap",BANDS.map((x,i)=>[x[0],inBand(L,i).length,"c"+(i+1)]));
+ const G=inBand(L,band);$("bandt").textContent=G.length?`${BL[band]}: ${G.length} niches`:"";
+ $("c-cap").innerHTML=G.map(o=>`<button class="cr" data-n="${N.indexOf(o)}"><span>${o.n}</span><b>${peso(o.k)}</b></button>`).join("");
+}
 function pie(id,rows){
  rows=rows.filter(r=>r[1]>0);const tot=rows.reduce((t,r)=>t+r[1],0);let a=-Math.PI/2;
  const pt=(g,R)=>(100+R*Math.cos(g)).toFixed(2)+" "+(100+R*Math.sin(g)).toFixed(2),pc=v=>Math.round(v/tot*100)+"%";
- const paths=rows.map(([l,v,c])=>{const b=a+Math.min(v/tot,.9999)*2*Math.PI,big=b-a>Math.PI?1:0,d=`M${pt(a,95)}A95 95 0 ${big} 1 ${pt(b,95)}L${pt(b,55)}A55 55 0 ${big} 0 ${pt(a,55)}Z`;a=b;return `<path d="${d}" style="fill:var(--${c})" data-tip="${esc(l+"\n"+v+" ideas, "+pc(v))}"/>`}).join("");
- $(id).innerHTML=`<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart">${paths}<text x="100" y="109" text-anchor="middle">${tot}</text></svg><ul>${rows.map(([l,v,c])=>`<li><i style="background:var(--${c})"></i><span>${l}</span><b>${v}</b> ${pc(v)}</li>`).join("")}</ul></div>`;
+ const paths=rows.map(([l,v,c])=>{const b=a+Math.min(v/tot,.9999)*2*Math.PI,big=b-a>Math.PI?1:0,d=`M${pt(a,95)}A95 95 0 ${big} 1 ${pt(b,95)}L${pt(b,55)}A55 55 0 ${big} 0 ${pt(a,55)}Z`;a=b;return `<path d="${d}" style="fill:var(--${c})" ${id=="p-cap"?`data-band="${BL.indexOf(l)}"`:""} data-tip="${esc(l+"\n"+v+" ideas, "+pc(v))}"/>`}).join("");
+ $(id).innerHTML=`<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart">${paths}<text x="100" y="109" text-anchor="middle">${tot}</text></svg><ul>${rows.map(([l,v,c])=>`<li ${id=="p-cap"?`data-band="${BL.indexOf(l)}" tabindex="0" role="button" aria-pressed="${BL.indexOf(l)==band}"`:""}><i style="background:var(--${c})"></i><span>${l}</span><b>${v}</b> ${pc(v)}</li>`).join("")}</ul></div>`;
 }
 function pies(L){
  const col=["c1","c2","c3","c4","c5"],n=c=>L.filter(o=>o.c==c).length;
  /* colours stay with the category: the five largest of the whole list, the rest as Other */
  const top=[...CATS].sort((a,b)=>N.filter(o=>o.c==b).length-N.filter(o=>o.c==a).length).slice(0,5);
  pie("p-cat",[...top.map((c,i)=>[c,n(c),col[i]]),["Other categories",L.filter(o=>!top.includes(o.c)).length,"c0"]]);
- pie("p-cap",[["Up to ₱5,000",0,5000],["₱5,001–10,000",5000,1e4],["₱10,001–30,000",1e4,3e4],["₱30,001–100,000",3e4,1e5],["Over ₱100,000",1e5,1e12]].map(([l,a,b],i)=>[l,L.filter(o=>o.k>a&&o.k<=b).length,col[i]]));
+ capList(L);
  pie("p-pay",[["10 days or less",0,10],["11–20 days",10,20],["21–40 days",20,40],["41–80 days",40,80],["Over 80 days",80,1e9]].map(([l,a,b],i)=>[l,L.filter(o=>payback(o)>a&&payback(o)<=b).length,col[i]]));
  const kind=o=>o.pay||["Online and digital","Digital products"].includes(o.c)?0:/food/i.test(o.c)?1:/^Farm/.test(o.c)?2:3;
  pie("p-type",["Online work","Food","Farming","Services, retail, crafts, rentals"].map((l,i)=>[l,L.filter(o=>kind(o)==i).length,col[i]]));
@@ -305,7 +317,6 @@ function analytics(L){
  $("c-top").innerHTML=bars(best.slice(0,10).map(o=>row(o,E(o),short(E(o)))));
  $("c-roi").innerHTML=bars(roi.slice(0,10).map(o=>row(o,mo(o)/o.k,"₱"+(mo(o)/o.k).toFixed(1))));
  $("c-range").innerHTML=bars([["Up to ₱2,000",0,2000],["₱2,001–5,000",2000,5000],["₱5,001–10,000",5000,10000],["₱10,001–30,000",10000,30000],["₱30,001–100,000",30000,1e5],["Over ₱100,000",1e5,1e12]].map(([l,a,b])=>{const c=L.filter(o=>o.k>a&&o.k<=b).length;return{l,v:c,t:c,tip:`${l}: ${c} niches`}}));
- $("c-cap").innerHTML=bars([...L].sort((a,b)=>a.k-b.k).map(o=>row(o,o.k,peso(o.k))));
  /* scatter: log capital */
  const W=Math.max(320,$("c-dot").clientWidth),H=320,l=52,r=14,t=10,b=40;
  const step=nice(Math.max(...L.map(E),1)),ym=step*4,lo=Math.log10(800),hi=Math.log10(400000);
@@ -383,7 +394,8 @@ const tip=$("tip");
 ["pointermove","pointerdown"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}));
 addEventListener("scroll",()=>tip.style.display="none",{passive:true});
 let rz,w=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(w!=innerWidth){w=innerWidth;render()}},150)});
-document.addEventListener("click",e=>{tip.style.display="none";const t=e.target.closest("[data-star],[data-p],[data-c],[data-n]");
+document.addEventListener("click",e=>{tip.style.display="none";const sl=e.target.closest("[data-band]");if(sl){band=+sl.dataset.band;capList(filtered());return}
+ const t=e.target.closest("[data-star],[data-p],[data-c],[data-n]");
  if(e.target.id=="close"||e.target.id=="go30"){$("dlg").close();return}
  if(e.target.id=="more"){S.show+=24;render();return}
  if(!t)return;
@@ -391,7 +403,8 @@ document.addEventListener("click",e=>{tip.style.display="none";const t=e.target.
  else if(t.dataset.p!=null){S.p=+t.dataset.p;render()}
  else if(t.dataset.c!=null){S.cat=t.dataset.c;S.sub="";S.show=24;render()}
  else{S.open=+t.dataset.n;detail()}});
-document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();S.open=+e.target.dataset.n;detail()}});
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("li[data-band]")){e.preventDefault();band=+e.target.dataset.band;capList(filtered())}
+ if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();S.open=+e.target.dataset.n;detail()}});
 $("dlg").addEventListener("close",()=>{S.open=null;render()});
 $("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done)});
 $("periods").addEventListener("input",e=>{S.p=+e.target.value;render()});
