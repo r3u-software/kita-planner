@@ -164,7 +164,7 @@ dialog{background:var(--solid);box-shadow:0 24px 70px rgba(5,8,25,.45)}
 .cr{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left;font-size:13px}.cr:hover{background:var(--soft)}
 li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;padding:4px 6px!important}li[data-band][aria-pressed="true"]{background:var(--soft);font-weight:700}
 </style>
-<link rel="stylesheet" href="ui.css?v=23">
+<link rel="stylesheet" href="ui.css?v=24">
 </head>
 <body>
 <div class="app">
@@ -223,7 +223,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 </div>
 
 </section>
-<section id="v-table"><div id="numbers"><div id="atable"></div></div></section>
+<section id="v-table"><details open id="numbers"><summary>Numbers table <small>click to collapse or expand</small></summary><div id="atable"></div></details></section>
 <section id="v-plan">
 <h2>Find your fit</h2><p class="sub">Answer three things and get eight ideas to look at. Star the ones you like.</p>
 <div class="form">
@@ -259,7 +259,7 @@ li[data-band],path[data-band]{cursor:pointer}li[data-band]{border-radius:8px;pad
 <dialog id="dlg"></dialog>
 <dialog id="drawer" aria-label="Appearance"><button type="button" class="x" id="dclose">Close</button><h2>Appearance</h2><h3>Mode</h3><div class="modes"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button><button type="button" data-mode="system">System</button></div><h3>Colour theme</h3><div class="themes"><button type="button" data-acc="aurora"><i style="background:linear-gradient(135deg,#0e7490,#5eead4)"></i>Aurora</button><button type="button" data-acc="graphite"><i style="background:linear-gradient(135deg,#475569,#94a3b8)"></i>Graphite</button><button type="button" data-acc="ocean"><i style="background:linear-gradient(135deg,#4f6bed,#22d3ee)"></i>Ocean</button><button type="button" data-acc="emerald"><i style="background:linear-gradient(135deg,#08805a,#34d399)"></i>Emerald</button><button type="button" data-acc="purple"><i style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></i>Royal Purple</button><button type="button" data-acc="crimson"><i style="background:linear-gradient(135deg,#d11d48,#fb7185)"></i>Crimson</button><button type="button" data-acc="midnight"><i style="background:linear-gradient(135deg,#3730a3,#818cf8)"></i>Midnight</button><button type="button" data-acc="carbon"><i style="background:linear-gradient(135deg,#3f3f46,#a1a1aa)"></i>Carbon</button><button type="button" data-acc="sapphire"><i style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></i>Sapphire</button><button type="button" data-acc="sunset"><i style="background:linear-gradient(135deg,#b45309,#fbbf24)"></i>Sunset</button></div></dialog>
 
-<script src="old.js?v=23"></script><script src="new.js?v=23"></script><script src="more.js?v=23"></script><script src="ideas.js?v=23"></script><script src="pc.js?v=23"></script><script src="plan.js?v=23"></script><script src="sheet.js?v=23"></script><script src="art.js?v=23"></script><script src="extra.js?v=23"></script>
+<script src="old.js?v=24"></script><script src="new.js?v=24"></script><script src="more.js?v=24"></script><script src="ideas.js?v=24"></script><script src="pc.js?v=24"></script><script src="plan.js?v=24"></script><script src="sheet.js?v=24"></script><script src="art.js?v=24"></script><script src="extra.js?v=24"></script>
 <script>
 const N=[];
 const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};

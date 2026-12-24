@@ -92,3 +92,7 @@ body[data-view=table] footer{display:none}
 .xl tbody tr:nth-child(even) td{background:color-mix(in srgb,#107c41 16%,var(--bg))}
 .xl tbody tr:hover td,.xl tbody tr:focus td{background:color-mix(in srgb,#107c41 30%,var(--bg))}
 #v-table .xl{margin:0}
+#numbers summary{display:flex;align-items:center;gap:8px;list-style:none;font-size:14px}#numbers summary::-webkit-details-marker{display:none}
+#numbers summary::before{content:"▶";font-size:11px;color:#107c41;transition:transform .15s}#numbers[open] summary::before{transform:rotate(90deg)}
+#numbers summary small{font-weight:500;color:var(--mute);margin-left:auto}#numbers[open] summary{border-bottom:1px solid var(--line)}
+#v-table .xgrid{max-height:max(360px,calc(100vh - 335px))}
