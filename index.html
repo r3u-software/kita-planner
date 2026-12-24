@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kita Planner: peso business niches</title>
+<meta name="claude:search" content="An idea library of business, farming, virtual assistant and freelance niches in the Philippines with estimated peso capital and earnings, pros and cons, and step checklists. Search by category and subcategory, compare VA and freelancer pay, view charts, find a fit and save a personal plan.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: headline + period rail (sticky) > picks > filtered card grid > detail drawer with earnings ladder */
+:root{--bg:#f2f6f4;--card:#ffffff;--ink:#10231f;--mute:#546863;--line:#d5e0dc;--teal:#0b6b5a;--s1:#2a78d6;--s2:#eb6834;--mango:#f4b400;--chili:#c2412d;--soft:#e3efea;--onteal:#ffffff;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Public Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1614;--card:#132220;--ink:#e6f1ed;--mute:#98ada7;--line:#264039;--teal:#4cc7a9;--s1:#3987e5;--s2:#d95926;--mango:#f6c23a;--chili:#f07a66;--soft:#1a302b;--onteal:#06201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1614;--card:#132220;--ink:#e6f1ed;--mute:#98ada7;--line:#264039;--teal:#4cc7a9;--s1:#3987e5;--s2:#d95926;--mango:#f6c23a;--chili:#f07a66;--soft:#1a302b;--onteal:#06201a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--b)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+header{padding:34px 0 18px}
+h1{font-size:clamp(30px,5.4vw,54px);font-weight:800;letter-spacing:-.02em;max-width:17ch}
+h1 span{background:linear-gradient(transparent 62%,var(--mango) 62% 92%,transparent 92%)}
+header p{max-width:62ch;color:var(--mute);margin:12px 0 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:3px}
+.seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filters input,.filters select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.filters input{flex:1 1 220px}
+h2{font-size:24px;margin:28px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pick{text-align:left;border:0;border-radius:14px;background:var(--teal);color:var(--onteal);padding:16px}
+.pick small{display:block;font-weight:700}
+.pick b{display:block;font:800 20px/1.2 var(--d);margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+.card:hover{border-color:var(--teal)}
+.card h3{font-size:19px}
+.tag{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.money{font:800 22px/1.15 var(--d);color:var(--teal);font-variant-numeric:tabular-nums}
+.meta{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mango)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:92vh;padding:22px}
+dialog::backdrop{background:rgba(4,16,13,.6)}
+.x{float:right;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:5px 12px;margin-left:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:500}
+tr.on{background:var(--soft);font-weight:700}
+td.l{width:38%;min-width:90px}td.l .bar i{background:var(--teal)}
+ol{list-style:none;margin:10px 0;padding:0;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;padding:0 0 14px;position:relative}
+ol li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mango);color:#1b1500;font-weight:700;display:grid;place-items:center;z-index:1}
+ol li:not(:last-child):after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+ol label{display:flex;gap:10px;flex:1;align-items:flex-start;padding-top:3px}
+ol input{margin-top:5px;accent-color:var(--teal);flex:none}
+ol input:checked+span{color:var(--mute);text-decoration:line-through}
+.note{border-left:4px solid var(--chili);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0}
+.flow div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mango);border-radius:10px;padding:12px}
+.flow b{font-family:var(--d);display:block;font-size:17px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.tile small{display:block;color:var(--mute)}.tile b{font:800 26px/1.2 var(--d);display:block}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
+.panel h3{font-size:18px}.panel>p{margin:2px 0 10px;color:var(--mute);font-size:13px}.wide{grid-column:1/-1}
+.hb{display:grid;grid-template-columns:minmax(0,42%) 1fr auto;gap:8px;align-items:center;width:100%;border:0;background:none;padding:3px 0;text-align:left;font-size:13px}
+.hb span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb i{display:block;height:14px;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}.hb em{font-style:normal;font-variant-numeric:tabular-nums}
+div.hb{cursor:default}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font:12px var(--b)}.gl{stroke:var(--line);stroke-width:1}
+.dot{fill:var(--teal);stroke:var(--card);stroke-width:2;cursor:pointer}.dot:hover{fill:var(--mango)}
+.pair{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pair label{display:flex;gap:6px;align-items:center;min-width:0;max-width:100%}.pair select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;min-width:0;max-width:100%}
+.key{width:14px;height:4px;flex:none;border-radius:2px;background:var(--s1)}.key.b{background:var(--s2)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:12px;max-width:240px;z-index:20;display:none;white-space:pre-line}
+summary{cursor:pointer;margin:10px 0}
+.capbox{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--mango);border-radius:0 8px 8px 0;padding:7px 10px;font-size:13px}.capbox b{font:800 20px var(--d);font-variant-numeric:tabular-nums}
+
+[hidden]{display:none!important}
+.hero{background:radial-gradient(90% 140% at 100% 0,#12806a,#083c33 65%);color:#fff}
+.hero .wrap{padding-top:36px;padding-bottom:26px}.hero p{color:#cfe8e0;max-width:62ch}.hero h1 span{background:none;color:#f9c531}
+.stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:18px}.stats b{display:block;font:800 30px var(--d);color:#f9c531}.stats small{color:#cfe8e0}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}.nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:700;padding:6px 12px;border-bottom:3px solid transparent}.nav a[aria-current]{color:var(--ink);border-color:var(--mango)}
+main{min-height:60vh;padding-bottom:10px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:14px}.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{cursor:pointer;position:relative}.card h3{padding-right:2px}
+.star{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 9px;font-size:13px;cursor:pointer}.star[aria-pressed="true"]{background:var(--mango);color:#1b1500;border-color:var(--mango);font-weight:700}
+.more{display:block;margin:18px auto;border:0;background:var(--teal);color:var(--onteal);font-weight:700;border-radius:99px;padding:10px 24px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}.pc div{border-radius:10px;padding:10px 12px;background:var(--soft)}.pc b{display:block;color:var(--teal)}.pc div+div b{color:var(--chili)}
+.range{display:grid;grid-template-columns:minmax(0,38%) 1fr 108px;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:5px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.range .t{position:relative;height:10px;background:var(--soft);border-radius:9px}.range .t i{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:9px}.range em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.form{display:flex;flex-wrap:wrap;gap:10px}.form label{display:grid;gap:3px;font-size:13px;color:var(--mute);flex:1 1 190px}.form select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="hero"><header class="wrap">
+<h1>Find your next <span>kita</span>, in pesos</h1>
+<p>Businesses, farming, virtual assistant roles and freelance skills, each with capital, earnings, pros, cons and steps you can tick off.</p>
+<div class="stats" id="stats"></div>
+</header></div>
+<div class="rail"><div class="wrap"><nav class="nav" id="nav"></nav><div class="seg" id="periods" role="group" aria-label="Earnings period"></div></div></div>
+<main class="wrap">
+<div id="filterbox">
+<div class="cats" id="cats"></div>
+<div class="filters">
+<input id="q" type="search" placeholder="Search: bookkeeping, pechay, video…" aria-label="Search niches">
+<select id="sub" aria-label="Subcategory"></select>
+<select id="cap" aria-label="Starting capital"><option value="1e9">Any capital</option><option value="2000">Up to ₱2,000</option><option value="10000">Up to ₱10,000</option><option value="30000">Up to ₱30,000</option><option value="100000">Up to ₱100,000</option></select>
+<select id="pace" aria-label="Sales pace"><option value="low">Slow sales</option><option value="mid">Typical sales</option><option value="high">Strong sales</option></select>
+<select id="days" aria-label="Working days per week"><option value="2">2 days a week</option><option value="5">5 days a week</option><option value="6">6 days a week</option><option value="7">7 days a week</option></select>
+<select id="sort" aria-label="Sort"><option value="rec">Sort: grouped</option><option value="earn">Highest earnings</option><option value="cap">Lowest capital</option><option value="fast">Fastest payback</option></select>
+</div></div>
+<section id="v-ideas">
+<h2 id="count"></h2><p class="sub" id="take"></p>
+<div class="grid" id="grid"></div><button class="more" id="more">Show more ideas</button>
+</section>
+<section id="v-pay">
+<h2>Virtual assistant and freelance pay</h2>
+<p class="sub">Monthly pay from a beginner to an experienced person, full time. Click a role for its plan.</p>
+<div class="note">These role ranges are my estimates. For reference, general local VA pay averages about ₱27,000–₱28,000 a month on <a href="https://ph.indeed.com/career/virtual-assistant/salaries">Indeed Philippines</a>, USD-paid roles are often quoted higher by <a href="https://stealthagents.com/filipino-virtual-assistant-salary">Stealth Agents</a> (a hiring agency), and freelance rates are listed by <a href="https://hiretalent.ph/salary-guide-for-hiring-filipino-virtual-assistants/">HireTalent.ph</a>. None of these confirms each role below.</div>
+<div id="pay"></div>
+</section>
+<section id="analytics">
+<h2>Analytics</h2>
+<p class="sub" id="ansub"></p>
+<div class="tiles" id="tiles"></div>
+<div class="charts">
+<div class="panel"><h3>Average profit by category</h3><p>Which type of business earns more.</p><div id="c-cat"></div></div>
+<div class="panel"><h3>Top 10 earners</h3><p>Click a bar to open its plan.</p><div id="c-top"></div></div>
+<div class="panel wide"><h3>Capital needed for each niche</h3><p>Lowest first. Scroll to see all, and click one to see what the money buys.</p><div id="c-cap" style="max-height:420px;overflow-y:auto"></div></div>
+<div class="panel wide"><h3>Capital compared with profit</h3><p>Each dot is a niche. Higher and further left means more profit for less money. Hover or tap a dot.</p><div id="c-dot"></div></div>
+<div class="panel"><h3>Best return on capital</h3><p>Profit in 30 days for every ₱1 of starting capital. Skills, time and demand still matter.</p><div id="c-roi"></div></div>
+<div class="panel"><h3>How much capital you need</h3><p>Number of niches in each starting range.</p><div id="c-range"></div></div>
+<div class="panel wide"><h3>Compare two niches over one year</h3><p>Running total of profit after taking out the starting capital. Below zero means not yet paid back. It assumes the same sales every month, with no slow start.</p>
+<div class="pair"><label><span class="key"></span><select id="a" aria-label="First niche"></select></label><label><span class="key b"></span><select id="bb" aria-label="Second niche"></select></label></div><div id="c-line"></div></div>
+</div>
+<details><summary>View the numbers as a table</summary><div class="scroll" id="atable"></div></details>
+</section>
+<section id="v-plan">
+<h2>Find your fit</h2><p class="sub">Answer three things and get eight ideas to look at. Star the ones you like.</p>
+<div class="form">
+<label>What we have<select id="have"><option value="pc">Laptop and internet</option><option value="kitchen">Home kitchen</option><option value="land">Backyard or land</option><option value="hands">Time and willingness to work outside</option><option value="space">Space or items to rent</option></select></label>
+<label>Money to start<select id="money"><option value="2000">Up to ₱2,000</option><option value="10000">Up to ₱10,000</option><option value="30000">Up to ₱30,000</option><option value="100000">Up to ₱100,000</option><option value="1e9">More than that</option></select></label>
+<label>What matters most<select id="want"><option value="earn">Higher earnings</option><option value="fast">Getting capital back fast</option><option value="cheap">Spending as little as possible</option></select></label>
+</div>
+<div class="grid" id="fit" style="margin-top:12px"></div>
+<h2>My plan</h2><p class="sub" id="plansum"></p><div class="grid" id="plan"></div>
+<h2>How to follow a plan</h2>
+<div class="flow">
+<div><b>1. Pick at most two</b>One for cash now, one to grow.</div><div><b>2. Test, days 1–3</b>Ask 10 possible buyers or read 10 job posts.</div><div><b>3. Start small</b>Spend only the capital and record every peso.</div><div><b>4. Tick the steps</b>Open a niche and check them off.</div><div><b>5. Register</b>DTI, barangay, mayor's permit and BIR. Food and chemicals need more.</div><div><b>6. Review monthly</b>Keep, fix or drop it based on your real numbers.</div>
+</div>
+<h2>My suggestions</h2>
+<div class="pc"><div><b>With a laptop</b>Start as a general admin VA, then specialise in bookkeeping or CRM automation after 6 months.</div><div><b>With a kitchen</b>Take pre-orders for ulam or kakanin before buying a cart.</div><div><b>With a backyard</b>Grow pechay or microgreens first. Try animals only after you know your buyers.</div><div><b>Watch out</b>Avoid anyone asking a fee to get you hired or promising sure returns.</div></div>
+</section>
+<section id="v-va30"><h2>30 days to your first General admin VA client</h2><p class="sub" id="vasum"></p><div class="note" id="vanote"></div><div id="va"></div></section>
+<section id="v-sources"><h2>Where the information comes from</h2>
+<p>Most figures in this planner are estimates written by Claude, an AI assistant: the capital, the profit per day, the role pay ranges, the steps, pros and cons. They were not collected from surveys, job posts or supplier price lists.</p>
+<p>These pages were found by web search on 24 December 2026 and used only as a general check on online pay levels:</p>
+<ul>
+<li><a href="https://ph.indeed.com/career/virtual-assistant/salaries">Indeed Philippines: virtual assistant salaries</a></li>
+<li><a href="https://bossjob.ph/blog/?p=8893">Bossjob: virtual assistant salary guide 2026</a></li>
+<li><a href="https://blog.onlinejobs.ph/comprehensive-guide-to-virtual-assistant-salaries-in-the-philippines">OnlineJobs.ph: guide to VA salaries</a></li>
+<li><a href="https://stealthagents.com/filipino-virtual-assistant-salary">Stealth Agents: Filipino VA salary (a hiring agency)</a></li>
+<li><a href="https://hiretalent.ph/salary-guide-for-hiring-filipino-virtual-assistants/">HireTalent.ph: salary guide (in US dollars)</a></li>
+</ul>
+<p>The job, supplier and agency links inside each idea open a search or an official home page. They do not promise that an opening exists today, and they were not individually tested.</p></section>
+<footer>All capital and earnings figures are planning estimates, before taxes and permit fees. They are not guaranteed, and apart from the general pay sources linked under Pay guide they are my own assumptions, not surveyed data. Farm income arrives at harvest, so daily and weekly figures there are averages only. Your plan and ticks are saved in this browser only.</footer>
+</main>
+<div id="tip"></div>
+<dialog id="dlg"></dialog>
+<script src="old.js"></script><script src="new.js"></script><script src="pc.js"></script><script src="plan.js"></script>
+<script>
+const N=[];
+const OT={"Food":"Food sells daily. Control waste and keep it clean.","Retail":"Turnover and honest record keeping matter most.","Services":"Skill plus repeat clients.","Online and digital":"Low capital, but skill and patience needed.","Farm and craft":"Start small and learn the cycle.","DIY cleaning products":"Follow supplier formulas and check FDA rules.","DIY food products":"Label well and check shelf life.","DIY crafts and care":"Original designs and good photos sell.","Events and rentals":"Bookings cluster on weekends and holidays."};
+let i=0;Object.entries(OLD).forEach(([c,a])=>a.forEach(r=>{const[n,k,d,p,s]=r,[pro,con]=PC[i++].split("|");N.push({n,c,sub:"Starter ideas",k,d,p,s:s.split(";"),pro,con,take:OT[c],buy:BUY[n]})}));
+NEW.forEach(o=>{o.s=[o.first,...o.steps];let left=o.k;o.buy=o.split.map(([a,p],j)=>{const v=j==o.split.length-1?left:Math.round(o.k*p/1000)*10;left-=v;return[a,v]});o.group=true;N.push(o)});
+const CATS=[...new Set(N.map(o=>o.c))].sort((a,b)=>(b=="Virtual assistant")-(a=="Virtual assistant")||(b=="Freelance skills")-(a=="Freelance skills"));
+const P=[["1 day","per day"],["1 week","per week"],["15 days","per 15 days"],["30 days","per 30 days"],["Quarter","per quarter"],["6 months","per 6 months"],["1 year","per year"]];
+const VIEWS=[["ideas","Ideas"],["pay","Pay guide"],["analytics","Analytics"],["plan","My plan"],["va30","30-day VA plan"],["sources","Sources"]];
+const KEYS=["q","sub","cap","pace","days","sort","have","money","want"];
+let S={p:3,q:"",cat:"",sub:"",cap:"1e9",pace:"mid",days:"6",sort:"rec",open:null,show:24,view:"ideas",have:"pc",money:"10000",want:"earn",a:"",b:""},done={},plan=[];
+try{done=JSON.parse(localStorage.getItem("kita-steps"))||{};plan=JSON.parse(localStorage.getItem("kita-plan"))||[]}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=i=>document.getElementById(i),peso=v=>"₱"+Math.round(v).toLocaleString("en-PH");
+const round=v=>{const u=v<1000?10:v<20000?100:500;return Math.round(v/u)*u};
+const wd=i=>i==0?1:S.days*[0,1,15/7,30/7,13,26,52][i];
+const daily=(o,pace=S.pace)=>o.d*{low:.5,mid:1,high:1.6}[pace];
+const earn=(o,i,pace)=>round(daily(o,pace)*wd(i));
+const payback=o=>Math.ceil(o.k/daily(o));
+const starBtn=o=>`<button class="star" data-star="${N.indexOf(o)}" aria-pressed="${plan.includes(o.n)}">${plan.includes(o.n)?"★ In my plan":"☆ Add to plan"}</button>`;
+function card(o,max){const v=earn(o,S.p),g=(done[o.n]||[]).filter(Boolean).length;return `<div class="card" tabindex="0" role="button" data-n="${N.indexOf(o)}"><div class="tag"><span>${o.c}${o.group?" · "+o.sub:""}</span></div><h3>${o.n}</h3><div>${o.p}</div><div class="capbox"><span>Capital needed</span><b>${peso(o.k)}</b></div><div><div class="money">${peso(v)}</div><div class="tag">${o.pay?"pay":"profit"} ${P[S.p][1]}</div></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,v/(max||v)*100))}%"></i></div><div class="tag"><span>Pro: ${o.pro}</span></div><div class="tag"><span>Con: ${o.con}</span></div><div class="meta">${starBtn(o)}<span>${g?g+" of "+o.s.length+" steps done":o.cycle?"Harvest: "+o.cycle:"Payback ~"+payback(o)+" working days"}</span></div></div>`}
+function filtered(){const q=S.q.toLowerCase();return N.filter(o=>(!S.cat||o.c==S.cat)&&(!S.sub||o.sub==S.sub)&&o.k<=+S.cap&&(o.n+" "+o.p+" "+o.c+" "+o.sub).toLowerCase().includes(q))}
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const short=v=>{const n=Math.abs(v),t=n>=1e6?+(n/1e6).toFixed(1)+"M":n>=1e3?+(n/1e3).toFixed(1)+"k":Math.round(n);return (v<0?"-":"")+"₱"+t};
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const bars=(rows)=>{const m=Math.max(...rows.map(r=>r.v),1e-9);return rows.map(r=>{const t=r.n!=null?"button":"div";return `<${t} class="hb" ${r.n!=null?`data-n="${r.n}"`:""} data-tip="${esc(r.tip)}"><span>${r.l}</span><span><i style="width:${r.v/m*100}%"></i></span><em>${r.t}</em></${t}>`}).join("")};
+const nice=m=>{const p=10**Math.floor(Math.log10(m/4));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x*4>=m)};
+function analytics(L){
+ if(!L.length){$("ansub").textContent="No niche matches your filters.";["tiles","c-cat","c-top","c-cap","c-dot","c-roi","c-range","atable"].forEach(i=>$(i).innerHTML="");line();return}
+ $("ansub").hidden=false;
+ const per=P[S.p][1],E=o=>earn(o,S.p),idx=o=>N.indexOf(o),mo=o=>earn(o,3);
+ $("ansub").textContent=`Based on the ${L.length} niches matching your filters, ${per}. These charts summarise my estimates, not surveyed market data.`;
+ const best=[...L].sort((a,b)=>E(b)-E(a)),roi=[...L].sort((a,b)=>mo(b)/b.k-mo(a)/a.k);
+ $("tiles").innerHTML=[["Middle profit, "+per,peso(med(L.map(E)))],["Middle starting capital",peso(med(L.map(o=>o.k)))],["Middle payback",Math.ceil(med(L.map(o=>o.k/daily(o))))+" working days"],["Under ₱10,000 to start",L.filter(o=>o.k<=10000).length+" of "+L.length]].map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join("");
+ const cats=CATS.map(c=>{const g=L.filter(o=>o.c==c);return g.length&&{l:c,v:g.reduce((t,o)=>t+E(o),0)/g.length,g}}).filter(Boolean).sort((a,b)=>b.v-a.v);
+ $("c-cat").innerHTML=bars(cats.map(c=>({l:c.l,v:c.v,t:short(c.v),tip:`${c.l}\n${c.g.length} niches, average ${peso(c.v)}`})));
+ const row=(o,v,t)=>({l:o.n,n:idx(o),v,t,tip:`${o.n}\nStart ${peso(o.k)}\n${peso(E(o))} ${per}`});
+ $("c-top").innerHTML=bars(best.slice(0,10).map(o=>row(o,E(o),short(E(o)))));
+ $("c-roi").innerHTML=bars(roi.slice(0,10).map(o=>row(o,mo(o)/o.k,"₱"+(mo(o)/o.k).toFixed(1))));
+ $("c-range").innerHTML=bars([["Up to ₱2,000",0,2000],["₱2,001–5,000",2000,5000],["₱5,001–10,000",5000,10000],["₱10,001–30,000",10000,30000],["₱30,001–100,000",30000,1e5],["Over ₱100,000",1e5,1e12]].map(([l,a,b])=>{const c=L.filter(o=>o.k>a&&o.k<=b).length;return{l,v:c,t:c,tip:`${l}: ${c} niches`}}));
+ $("c-cap").innerHTML=bars([...L].sort((a,b)=>a.k-b.k).map(o=>row(o,o.k,peso(o.k))));
+ /* scatter: log capital */
+ const W=Math.max(320,$("c-dot").clientWidth),H=320,l=52,r=14,t=10,b=40;
+ const step=nice(Math.max(...L.map(E),1)),ym=step*4,lo=Math.log10(800),hi=Math.log10(400000);
+ const X=k=>l+(Math.log10(k)-lo)/(hi-lo)*(W-l-r),Y=v=>t+(1-v/ym)*(H-t-b);
+ let g="";for(let i=0;i<=4;i++)g+=`<line class="gl" x1="${l}" x2="${W-r}" y1="${Y(i*step)}" y2="${Y(i*step)}"/><text x="${l-6}" y="${Y(i*step)+4}" text-anchor="end">${short(i*step)}</text>`;
+ [1000,10000,100000].forEach(k=>g+=`<text x="${X(k)}" y="${H-22}" text-anchor="middle">${short(k)}</text>`);
+ $("c-dot").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of starting capital against profit">${g}<text x="${(W+l)/2}" y="${H-4}" text-anchor="middle">Starting capital (each step is 10×)</text>${L.map(o=>`<circle class="dot" cx="${X(o.k)}" cy="${Y(E(o))}" r="6" data-n="${idx(o)}" data-tip="${esc(row(o,0,0).tip)}"/>`).join("")}</svg>`;
+ line();
+ $("atable").innerHTML=`<table><tr><th>Niche</th><th>Category</th><th>Capital</th><th>Profit ${per}</th><th>Payback (working days)</th></tr>${best.map(o=>`<tr><td>${o.n}</td><td>${o.c}</td><td>${peso(o.k)}</td><td>${peso(E(o))}</td><td>${payback(o)}</td></tr>`).join("")}</table>`;
+}
+function line(){
+ const A=[N[+S.a],N[+S.b]],W=Math.max(320,$("c-line").clientWidth),H=280,l=58,r=64,t=12,b=28;
+ const D=A.map(o=>Array.from({length:13},(_,m)=>daily(o)*S.days*52/12*m-o.k));
+ const all=D.flat(),step=nice(Math.max(...all)-Math.min(...all,0)),y0=Math.floor(Math.min(0,...all)/step)*step,y1=Math.ceil(Math.max(...all)/step)*step;
+ const X=m=>l+m/12*(W-l-r),Y=v=>t+(y1-v)/(y1-y0)*(H-t-b);
+ let g="";for(let v=y0;v<=y1+1;v+=step)g+=`<line class="gl" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" ${Math.abs(v)<1?'style="stroke:var(--mute)"':""}/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${short(v)}</text>`;
+ [0,3,6,9,12].forEach(m=>g+=`<text x="${X(m)}" y="${H-8}" text-anchor="middle">${m?"Month "+m:"Start"}</text>`);
+ const col=["var(--s1)","var(--s2)"];
+ let ey=D.map(d=>Y(d[12])+4);if(Math.abs(ey[0]-ey[1])<14){const u=ey[0]<=ey[1]?0:1;ey[1-u]=ey[u]+14}
+ D.forEach((d,i)=>g+=`<polyline fill="none" stroke="${col[i]}" stroke-width="2" points="${d.map((v,m)=>X(m)+","+Y(v)).join(" ")}"/><text x="${W-r+8}" y="${ey[i]}">${short(d[12])}</text>`);
+ for(let m=0;m<=12;m++)g+=`<rect x="${X(m)-(W-l-r)/24}" y="${t}" width="${(W-l-r)/12}" height="${H-t-b}" fill="transparent" data-tip="${esc(`Month ${m}\n${A[0].n}: ${peso(D[0][m])}\n${A[1].n}: ${peso(D[1][m])}`)}"/>`;
+ $("c-line").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running profit of two niches over 12 months">${g}</svg>`;
+}
+
+function render(){
+ $("nav").innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" ${S.view==k?'aria-current="page"':""}>${t}${k=="plan"&&plan.length?" ("+plan.length+")":""}</a>`).join("");
+ VIEWS.forEach(([k])=>$(k=="analytics"?"analytics":"v-"+k).hidden=S.view!=k);
+ $("filterbox").hidden=!(S.view=="ideas"||S.view=="analytics");
+ $("periods").innerHTML=P.map((p,i)=>`<button data-p="${i}" aria-pressed="${i==S.p}">${p[0]}</button>`).join("");
+ $("cats").innerHTML=["",...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==S.cat}">${c||"All"} (${c?N.filter(o=>o.c==c).length:N.length})</button>`).join("");
+ const subs=[...new Set(N.filter(o=>!S.cat||o.c==S.cat).map(o=>o.sub))];
+ $("sub").innerHTML='<option value="">All subcategories</option>'+subs.map(c=>`<option>${c}</option>`).join("");$("sub").value=S.sub;
+ const L=filtered();
+ if(S.view=="ideas"){
+  if(S.sort=="earn")L.sort((a,b)=>b.d-a.d);if(S.sort=="cap")L.sort((a,b)=>a.k-b.k);if(S.sort=="fast")L.sort((a,b)=>a.k/a.d-b.k/b.d);
+  if(S.sort=="rec")L.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c));
+  const max=Math.max(...L.map(o=>earn(o,S.p)));
+  $("count").textContent=L.length==N.length?`All ${N.length} ideas`:`${L.length} of ${N.length} ideas`;
+  $("take").textContent=S.sub&&L[0]?"My take: "+L[0].take:"";
+  $("grid").innerHTML=L.length?L.slice(0,S.show).map(o=>card(o,max)).join(""):"<p>Nothing matches. Clear the search, choose All, or raise the capital limit.</p>";
+  $("more").hidden=L.length<=S.show;
+ }
+ if(S.view=="analytics")analytics(L);
+ if(S.view=="va30")va();
+ if(S.view=="pay"){const R=N.filter(o=>o.pay),m=Math.max(...R.map(o=>o.pay[1]));let last="";
+  $("pay").innerHTML=R.map(o=>{const h=o.sub!=last?`<h2 style="font-size:19px">${o.c}: ${o.sub}</h2><p class="sub">${o.take}</p>`:"";last=o.sub;return h+`<button class="range" data-n="${N.indexOf(o)}"><span>${o.n}</span><span class="t"><i style="left:${o.pay[0]/m*100}%;width:${(o.pay[1]-o.pay[0])/m*100}%"></i></span><em>₱${o.pay[0]}k–${o.pay[1]}k</em></button>`}).join("")}
+ if(S.view=="plan"){
+  const has={pc:o=>o.pay||["Online and digital","Digital products"].includes(o.c),kitchen:o=>["Food","DIY food products"].includes(o.c),land:o=>o.c=="Farming"||o.c=="Farm and craft",hands:o=>["Services","Retail","DIY cleaning products","DIY crafts and care"].includes(o.c),space:o=>["Rentals and property","Events and rentals"].includes(o.c)};
+  const rank={earn:(a,b)=>b.d-a.d,fast:(a,b)=>a.k/a.d-b.k/b.d,cheap:(a,b)=>a.k-b.k||b.d-a.d};
+  const F=N.filter(o=>has[S.have](o)&&o.k<=+S.money).sort(rank[S.want]).slice(0,8);
+  $("fit").innerHTML=F.length?F.map(o=>card(o,F[0].d*30)).join(""):"<p>Nothing fits that budget yet. Raise the amount or change what you have.</p>";
+  const M=N.filter(o=>plan.includes(o.n));
+  $("plansum").textContent=M.length?`${M.length} saved. Capital for all of them: ${peso(M.reduce((t,o)=>t+o.k,0))}. Start with one or two, not all at once.`:"Nothing saved yet. Use “Add to plan” on any idea.";
+  $("plan").innerHTML=M.map(o=>card(o,Math.max(...M.map(x=>earn(x,S.p))))).join("")}
+}
+let va30={};try{va30=JSON.parse(localStorage.getItem("kita-va30"))||{}}catch(e){}
+const vaCount=()=>$("vasum").textContent=`${Object.values(va30).filter(Boolean).length} of 30 days done. Capital needed: about ₱3,000.`;
+function va(){let d=0;$("vanote").textContent=VA30NOTE;$("va").innerHTML=VA30.map(([t,g,days])=>`<h2 style="font-size:19px">${t}</h2><p class="sub">Goal: ${g}</p><ol style="counter-reset:s ${d}">${days.map(([a,b])=>{d++;return `<li><label><input type="checkbox" id="va${d}" data-va="${d}" ${va30[d]?"checked":""}><span><b>Day ${d}.</b> ${a}<br><small>Done when: ${b}</small></span></label></li>`}).join("")}</ol>`).join("");vaCount()}
+document.addEventListener("change",e=>{const d=e.target.dataset.va;if(!d)return;va30[d]=e.target.checked;save("kita-va30",va30);vaCount()});
+function detail(){
+ const o=N[S.open],d=$("dlg");if(!o)return;const got=done[o.n]||[];
+ d.innerHTML=`<button class="x" id="close">Close</button><div class="tag"><span>${o.c} · ${o.sub}</span></div><h2 style="margin:4px 0">${o.n}</h2><p class="sub">${o.p}</p>${starBtn(o)}
+ <div class="pc"><div><b>Pro</b>${o.pro}</div><div><b>Con</b>${o.con}</div></div><p><b>My take:</b> ${o.take}</p>
+ ${o.pay?`<div class="capbox"><span>Monthly pay, beginner to experienced (estimate)</span><b>${peso(o.pay[0]*1000)} – ${peso(o.pay[1]*1000)}</b></div>`:""}
+ ${o.cycle?`<div class="capbox"><span>Time to harvest or first sale</span><b>${o.cycle}</b></div><p class="sub">Money arrives at harvest. The figures below are averages spread over time, so keep extra cash for the wait.</p>`:""}
+ <h3 style="margin-top:14px">Capital needed: ${peso(o.k)}</h3><table><tr><th>${o.group?"Typical split for this group":"Item"}</th><th>Estimate</th></tr>${o.buy.map(([a,v])=>`<tr><td style="white-space:normal">${a}</td><td>${peso(v)}</td></tr>`).join("")}${o.k>o.buy.reduce((t,x)=>t+x[1],0)?`<tr><td>Cash reserve</td><td>${peso(o.k-o.buy.reduce((t,x)=>t+x[1],0))}</td></tr>`:""}</table>
+ <h3>Estimated ${o.pay?"pay":"net profit"}</h3><div class="scroll"><table><tr><th>Period</th><th>Slow</th><th>Typical</th><th>Strong</th></tr>${P.map((p,i)=>`<tr class="${i==S.p?"on":""}"><td>${p[0]}</td><td>${peso(earn(o,i,"low"))}</td><td>${peso(earn(o,i,"mid"))}</td><td>${peso(earn(o,i,"high"))}</td></tr>`).join("")}</table></div>
+ <h3>${o.pay?"Find openings":"Where to look next"}</h3><p>${LINKS(o).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</p>
+ ${o.n=="General admin VA"?'<p><a href="#va30" id="go30">Open the detailed 30-day plan</a></p>':""}
+ <h3>Step by step</h3><ol>${o.s.map((s,i)=>`<li><label><input type="checkbox" id="st${i}" data-s="${i}" ${got[i]?"checked":""}><span>${s}</span></label></li>`).join("")}</ol>`;
+ if(!d.open)d.showModal();
+}
+const tip=$("tip");
+["pointermove","pointerdown"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+"px"}));
+addEventListener("scroll",()=>tip.style.display="none",{passive:true});
+let rz,w=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(w!=innerWidth){w=innerWidth;render()}},150)});
+document.addEventListener("click",e=>{tip.style.display="none";const t=e.target.closest("[data-star],[data-p],[data-c],[data-n]");
+ if(e.target.id=="close"||e.target.id=="go30"){$("dlg").close();return}
+ if(e.target.id=="more"){S.show+=24;render();return}
+ if(!t)return;
+ if(t.dataset.star!=null){const n=N[t.dataset.star].n;plan=plan.includes(n)?plan.filter(x=>x!=n):[...plan,n];save("kita-plan",plan);render();if($("dlg").open)detail()}
+ else if(t.dataset.p!=null){S.p=+t.dataset.p;render()}
+ else if(t.dataset.c!=null){S.cat=t.dataset.c;S.sub="";S.show=24;render()}
+ else{S.open=+t.dataset.n;detail()}});
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches(".card")){e.preventDefault();S.open=+e.target.dataset.n;detail()}});
+$("dlg").addEventListener("close",()=>{S.open=null;render()});
+$("dlg").addEventListener("change",e=>{if(e.target.dataset.s==null)return;const n=N[S.open].n;(done[n]=done[n]||[])[+e.target.dataset.s]=e.target.checked;save("kita-steps",done)});
+KEYS.forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;S.show=24;render()}));
+const opts=N.map((o,i)=>`<option value="${i}">${o.n}</option>`).join("");
+[["a","a"],["bb","b"]].forEach(([id,k])=>{$(id).innerHTML=opts;$(id).addEventListener("input",e=>{S[k]=e.target.value;line()})});
+const route=()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]==h))S.view=h};
+addEventListener("hashchange",()=>{route();render();scrollTo(0,0)});
+function start(saved){Object.assign(S,saved&&saved.S);route();
+ if(S.a==="")S.a=String(N.findIndex(o=>o.n=="General admin VA"));if(S.b==="")S.b=String(N.findIndex(o=>o.n=="Ulam and lutong-ulam stall"));
+ KEYS.forEach(k=>{if(k!="sub")$(k).value=S[k]});$("a").value=S.a;$("bb").value=S.b;
+ $("stats").innerHTML=[[N.length,"ideas"],[CATS.length,"categories"],[N.filter(o=>o.pay).length,"online roles with pay ranges"],[N.filter(o=>o.k<=10000).length,"start at ₱10,000 or less"]].map(([a,b])=>`<span><b>${a}</b><small>${b}</small></span>`).join("");
+ render();if(S.open!=null)detail()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
